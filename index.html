@@ -7,7 +7,7 @@
   <title>Salih Infosec (salih.infosec) | Aspiring Security Architect & Builder</title>
   <meta name="description" content="Salih Infosec (salih.infosec) — aspiring security architect with a hands-on background in RC planes, drones, electronics, Arduino, and Raspberry Pi. Creator of Tech Warden.">
   <meta name="author" content="Salih Infosec">
-  <meta name="theme-color" content="#090d16">
+  <meta name="theme-color" content="#070b14">
   <link rel="canonical" href="https://salihinfosec.github.io/">
   <meta property="og:type" content="website">
   <meta property="og:title" content="Salih Infosec (salih.infosec) | Cybersecurity & Hardware Portfolio">
@@ -30,103 +30,131 @@
   </script>
   <style>
     :root {
-      --bg: #090d16;
-      --panel: #111827;
-      --panel-hover: #162033;
-      --line: #1e293b;
-      --line-glow: rgba(56, 189, 248, 0.45);
-      --text: #f1f5f9;
+      --bg: #070b14;
+      --surface: #0e1525;
+      --surface-2: #131c31;
+      --line: rgba(148, 163, 184, 0.14);
+      --line-accent: rgba(56, 189, 248, 0.42);
+      --text: #f8fafc;
       --muted: #94a3b8;
+      --soft: #cbd5e1;
       --accent: #38bdf8;
-      --accent-soft: rgba(56, 189, 248, 0.12);
+      --accent-2: #818cf8;
+      --accent-soft: rgba(56, 189, 248, 0.11);
       --accent-hover: #7dd3fc;
-      --radius: 12px;
+      --radius-lg: 18px;
+      --radius-md: 12px;
+      --radius-sm: 8px;
     }
 
     * { box-sizing: border-box; margin: 0; padding: 0; }
     html { scroll-behavior: smooth; }
     body {
-      background:
-        radial-gradient(ellipse 80% 45% at 50% 0%, rgba(56, 189, 248, 0.14), transparent 60%),
-        var(--bg);
       background-color: var(--bg);
+      background-image:
+        radial-gradient(circle at 15% 5%, rgba(56, 189, 248, 0.13), transparent 42%),
+        radial-gradient(circle at 85% 12%, rgba(129, 140, 248, 0.09), transparent 45%);
       color: var(--text);
       font-family: system-ui, -apple-system, "Segoe UI", Roboto, Inter, sans-serif;
-      line-height: 1.7;
+      line-height: 1.72;
       -webkit-font-smoothing: antialiased;
       overflow-x: hidden;
     }
 
-    a { color: var(--accent); text-decoration: none; transition: color .2s ease; }
+    a { color: var(--accent); text-decoration: none; transition: color .2s ease, border-color .2s ease, background .2s ease, transform .2s ease; }
     a:hover { color: var(--accent-hover); }
     .mono { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
-    .wrap { max-width: 960px; margin: 0 auto; padding: 0 24px; }
+    .wrap { max-width: 980px; margin: 0 auto; padding: 0 24px; }
 
     /* Navigation */
     nav {
       position: sticky;
       top: 0;
-      background: rgba(9, 13, 22, 0.85);
-      backdrop-filter: blur(12px);
-      -webkit-backdrop-filter: blur(12px);
+      background: rgba(7, 11, 20, 0.78);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
       border-bottom: 1px solid var(--line);
-      z-index: 20;
+      z-index: 30;
     }
     nav .wrap {
       display: flex;
       justify-content: space-between;
       align-items: center;
-      height: 64px;
+      height: 66px;
     }
     nav .logo {
       color: var(--text);
       font-weight: 700;
-      font-size: .96rem;
+      font-size: .98rem;
       letter-spacing: -.01em;
     }
     nav .logo span { color: var(--accent); }
     nav ul {
       display: flex;
-      gap: 24px;
+      gap: 26px;
       list-style: none;
-      font-size: .9rem;
+      font-size: .88rem;
       font-weight: 500;
     }
-    nav ul a { color: var(--muted); }
+    nav ul a { color: var(--muted); padding: 4px 0; }
     nav ul a:hover { color: var(--text); }
     .menu-btn {
       display: none;
-      background: var(--panel);
+      background: var(--surface);
       border: 1px solid var(--line);
       color: var(--text);
       padding: 6px 10px;
-      border-radius: 8px;
+      border-radius: var(--radius-sm);
       cursor: pointer;
       font-size: 1rem;
     }
 
     /* Hero */
-    header.hero { padding: 104px 0 80px; }
+    header.hero {
+      padding: 108px 0 84px;
+      position: relative;
+    }
+    .hero-card {
+      background: linear-gradient(180deg, rgba(14, 21, 37, 0.85), rgba(14, 21, 37, 0.45));
+      border: 1px solid var(--line);
+      border-radius: var(--radius-lg);
+      padding: clamp(28px, 6vw, 54px);
+      box-shadow: 0 24px 70px rgba(0, 0, 0, 0.35);
+    }
     .badge {
-      display: inline-block;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
       background: var(--accent-soft);
       color: var(--accent);
-      border: 1px solid rgba(56, 189, 248, 0.25);
-      padding: 4px 12px;
+      border: 1px solid rgba(56, 189, 248, 0.28);
+      padding: 5px 13px;
       border-radius: 999px;
-      font-size: .8rem;
+      font-size: .78rem;
       font-weight: 600;
-      letter-spacing: .02em;
-      margin-bottom: 18px;
+      letter-spacing: .03em;
+      margin-bottom: 20px;
+    }
+    .badge::before {
+      content: "";
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--accent);
     }
     h1 {
-      font-size: clamp(2.4rem, 6vw, 3.85rem);
+      font-size: clamp(2.5rem, 6.2vw, 4.1rem);
       font-weight: 800;
-      letter-spacing: -.03em;
-      line-height: 1.1;
-      margin-bottom: 18px;
+      letter-spacing: -.035em;
+      line-height: 1.06;
+      margin-bottom: 20px;
     }
-    h1 span { color: var(--accent); }
+    h1 span {
+      background: linear-gradient(120deg, var(--accent), var(--accent-2));
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
     .tag {
       color: var(--muted);
       font-size: 1.12rem;
@@ -137,137 +165,180 @@
     .btn {
       display: inline-flex;
       align-items: center;
-      gap: 6px;
+      gap: 7px;
       padding: 11px 20px;
-      border-radius: 8px;
+      border-radius: 10px;
       border: 1px solid var(--line);
-      background: var(--panel);
+      background: var(--surface-2);
       color: var(--text);
       font-weight: 600;
-      font-size: .92rem;
+      font-size: .9rem;
       cursor: pointer;
-      transition: all .2s ease;
     }
     .btn:hover {
-      background: var(--panel-hover);
-      border-color: var(--accent);
+      background: #192540;
+      border-color: var(--line-accent);
       color: var(--text);
       transform: translateY(-1px);
     }
     .btn.fill {
-      background: var(--accent);
-      border-color: var(--accent);
-      color: #06121e;
+      background: linear-gradient(135deg, var(--accent), #22d3ee);
+      border-color: transparent;
+      color: #04101d;
     }
     .btn.fill:hover {
-      background: var(--accent-hover);
-      border-color: var(--accent-hover);
-      color: #06121e;
+      filter: brightness(1.06);
+      color: #04101d;
     }
     .btn.sm {
-      padding: 7px 13px;
-      font-size: .82rem;
-      border-radius: 7px;
+      padding: 7px 14px;
+      font-size: .8rem;
+      border-radius: var(--radius-sm);
     }
 
     /* Sections */
-    section { padding: 68px 0; border-top: 1px solid var(--line); }
+    section { padding: 72px 0; }
     .section-head {
       display: flex;
       justify-content: space-between;
       align-items: flex-end;
       gap: 16px;
       flex-wrap: wrap;
-      margin-bottom: 24px;
+      margin-bottom: 28px;
     }
     .section-label {
-      font-size: .78rem;
+      font-size: .75rem;
       text-transform: uppercase;
-      letter-spacing: .1em;
+      letter-spacing: .12em;
       color: var(--accent);
       font-weight: 700;
       margin-bottom: 6px;
     }
     h2 {
-      font-size: 1.68rem;
-      font-weight: 700;
-      letter-spacing: -.02em;
+      font-size: clamp(1.55rem, 3vw, 1.9rem);
+      font-weight: 750;
+      letter-spacing: -.025em;
     }
-    p { color: #cbd5e1; }
+    p { color: var(--soft); }
 
-    /* Pills */
+    /* About Bento */
+    .about-bento {
+      display: grid;
+      grid-template-columns: 1.45fr 1fr;
+      gap: 20px;
+    }
+    .bento-box {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius-lg);
+      padding: 28px;
+    }
+    .bento-box:hover { border-color: rgba(148, 163, 184, 0.25); }
+    .spec-list { list-style: none; display: grid; gap: 14px; }
+    .spec-list li {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 12px;
+      padding-bottom: 12px;
+      border-bottom: 1px solid var(--line);
+      font-size: .9rem;
+    }
+    .spec-list li:last-child { padding-bottom: 0; border-bottom: 0; }
+    .spec-k { color: var(--muted); font-size: .8rem; }
+    .spec-v { color: var(--text); font-weight: 600; text-align: right; }
+
+    /* Skills Pills */
+    .skills-panel {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius-lg);
+      padding: 28px;
+    }
     .pills { display: flex; flex-wrap: wrap; gap: 10px; }
     .pill {
-      background: var(--panel);
+      background: var(--surface-2);
       border: 1px solid var(--line);
-      padding: 6px 14px;
-      border-radius: 8px;
-      font-size: .86rem;
+      padding: 7px 14px;
+      border-radius: 999px;
+      font-size: .85rem;
       color: #e2e8f0;
       font-weight: 500;
+    }
+    .pill:hover {
+      border-color: var(--line-accent);
+      color: var(--accent-hover);
     }
 
     /* Filter Bar */
     .filters { display: flex; gap: 8px; flex-wrap: wrap; }
     .filter-btn {
-      background: var(--panel);
+      background: var(--surface);
       border: 1px solid var(--line);
       color: var(--muted);
-      padding: 6px 13px;
-      border-radius: 8px;
-      font-size: .82rem;
+      padding: 7px 14px;
+      border-radius: 999px;
+      font-size: .8rem;
       font-weight: 600;
       cursor: pointer;
       transition: all .2s ease;
     }
-    .filter-btn:hover { color: var(--text); border-color: var(--accent); }
+    .filter-btn:hover { color: var(--text); border-color: var(--line-accent); }
     .filter-btn.active {
       background: var(--accent-soft);
       color: var(--accent);
-      border-color: var(--line-glow);
+      border-color: var(--line-accent);
     }
 
     /* Cards & Grid */
     .grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(275px, 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
       gap: 18px;
     }
     .card {
-      background: var(--panel);
+      background: var(--surface);
       border: 1px solid var(--line);
-      border-radius: var(--radius);
+      border-radius: var(--radius-md);
       padding: 24px;
       display: flex;
       flex-direction: column;
       gap: 10px;
-      transition: border-color .2s ease, transform .2s ease, background .2s ease;
+      position: relative;
+    }
+    .card::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      border-radius: inherit;
+      pointer-events: none;
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.04);
     }
     .card:hover {
-      border-color: var(--line-glow);
-      background: var(--panel-hover);
-      transform: translateY(-2px);
+      border-color: var(--line-accent);
+      background: var(--surface-2);
+      transform: translateY(-3px);
     }
     .card.hidden { display: none; }
-    .card h3 { font-size: 1.08rem; color: var(--text); }
-    .card p { color: var(--muted); font-size: .93rem; flex: 1; }
+    .card h3 { font-size: 1.06rem; color: var(--text); letter-spacing: -.01em; }
+    .card p { color: var(--muted); font-size: .92rem; flex: 1; }
     .meta {
-      font-size: .76rem;
+      font-size: .73rem;
       color: var(--accent);
-      font-weight: 600;
+      font-weight: 700;
       text-transform: uppercase;
-      letter-spacing: .05em;
+      letter-spacing: .06em;
     }
     .stack {
       display: flex;
       flex-wrap: wrap;
       gap: 6px;
-      margin-top: 4px;
+      margin-top: 2px;
     }
     .stack span {
-      font-size: .75rem;
-      color: #cbd5e1;
-      background: rgba(9, 13, 22, 0.75);
+      font-size: .73rem;
+      color: var(--soft);
+      background: rgba(7, 11, 20, 0.65);
       border: 1px solid var(--line);
       padding: 2px 8px;
       border-radius: 6px;
@@ -276,20 +347,50 @@
       display: flex;
       gap: 8px;
       flex-wrap: wrap;
-      padding-top: 12px;
+      padding-top: 14px;
       margin-top: 4px;
       border-top: 1px solid var(--line);
     }
 
-    /* Goals List */
-    ul.plain { list-style: none; }
-    ul.plain li {
-      padding: 14px 0;
-      border-bottom: 1px solid var(--line);
-      color: var(--muted);
+    /* Goals Cards */
+    .goals-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 18px;
     }
-    ul.plain li strong { color: var(--text); }
-    ul.plain li:last-child { border: 0; }
+    .goal-card {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius-md);
+      padding: 22px;
+    }
+    .goal-num {
+      font-size: .78rem;
+      font-weight: 700;
+      color: var(--accent);
+      margin-bottom: 8px;
+      display: block;
+    }
+    .goal-card strong {
+      display: block;
+      color: var(--text);
+      font-size: 1rem;
+      margin-bottom: 6px;
+    }
+    .goal-card span.desc { color: var(--muted); font-size: .9rem; }
+
+    /* Contact Box */
+    .contact-box {
+      background: linear-gradient(135deg, rgba(14, 21, 37, 0.95), rgba(19, 28, 49, 0.75));
+      border: 1px solid var(--line);
+      border-radius: var(--radius-lg);
+      padding: clamp(24px, 5vw, 38px);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 24px;
+      flex-wrap: wrap;
+    }
 
     /* Footer */
     footer {
@@ -300,16 +401,19 @@
       text-align: center;
     }
 
+    @media (max-width: 780px) {
+      .about-bento { grid-template-columns: 1fr; }
+    }
     @media (max-width: 640px) {
       nav ul {
         display: none;
         position: absolute;
-        top: 64px;
+        top: 66px;
         left: 0;
         right: 0;
         flex-direction: column;
         gap: 0;
-        background: rgba(9, 13, 22, 0.96);
+        background: rgba(7, 11, 20, 0.96);
         border-bottom: 1px solid var(--line);
         padding: 8px 24px 16px;
       }
@@ -317,7 +421,7 @@
       nav ul li { padding: 10px 0; border-bottom: 1px solid var(--line); }
       nav ul li:last-child { border-bottom: 0; }
       .menu-btn { display: inline-flex; }
-      header.hero { padding: 76px 0 60px; }
+      header.hero { padding: 72px 0 56px; }
     }
   </style>
 </head>
@@ -339,14 +443,16 @@
 
   <header class="hero" id="top">
     <div class="wrap">
-      <span class="badge mono">Aspiring Security Architect</span>
-      <h1>Salih <span>Infosec</span></h1>
-      <p class="tag">Building a foundation in cybersecurity and system architecture—backed by hands-on experience crafting RC planes, drones, circuits, and embedded hardware projects.</p>
-      <div class="btns">
-        <a class="btn fill" href="#projects">Explore Projects</a>
-        <a class="btn" href="https://github.com/salihinfosec" target="_blank" rel="me noopener noreferrer">GitHub</a>
-        <a class="btn" href="https://www.youtube.com/@Techwardenofficial" target="_blank" rel="noopener noreferrer">Tech Warden YouTube</a>
-        <a class="btn" href="#contact">Contact</a>
+      <div class="hero-card">
+        <span class="badge mono">Aspiring Security Architect</span>
+        <h1>Salih <span>Infosec</span></h1>
+        <p class="tag">Building a foundation in cybersecurity and system architecture—backed by hands-on experience crafting RC planes, drones, circuits, and embedded hardware projects.</p>
+        <div class="btns">
+          <a class="btn fill" href="#projects">Explore Projects</a>
+          <a class="btn" href="https://github.com/salihinfosec" target="_blank" rel="me noopener noreferrer">GitHub</a>
+          <a class="btn" href="https://www.youtube.com/@Techwardenofficial" target="_blank" rel="noopener noreferrer">Tech Warden YouTube</a>
+          <a class="btn" href="#contact">Contact</a>
+        </div>
       </div>
     </div>
   </header>
@@ -354,28 +460,43 @@
   <section id="about">
     <div class="wrap">
       <div class="section-label mono">Background</div>
-      <h2 style="margin-bottom:20px">About</h2>
-      <p>I'm Salih—a hands-on builder working toward becoming a <strong>security architect</strong>. I started out constructing RC planes and drones from scratch, repairing circuits, and prototyping with Arduino and Raspberry Pi. Taking hardware apart and understanding how physical and digital systems behave in the real world shaped how I think about architecture, failure modes, and security.</p>
-      <p style="margin-top:14px">While my early curiosity explored aviation, drones, and electronics engineering, I'm now channeling that systems mindset into cybersecurity and ethical hacking. You can find my work as <strong>Salih Infosec</strong> (<strong>salih.infosec</strong>) on Instagram, my repositories on <strong>GitHub</strong>, and my builds on <strong>Tech Warden</strong>.</p>
+      <h2 style="margin-bottom:24px">About</h2>
+      <div class="about-bento">
+        <div class="bento-box">
+          <p>I'm Salih—a hands-on builder working toward becoming a <strong>security architect</strong>. I started out constructing RC planes and drones from scratch, repairing circuits, and prototyping with Arduino and Raspberry Pi. Taking hardware apart and understanding how physical and digital systems behave in the real world shaped how I think about architecture, failure modes, and security.</p>
+          <p style="margin-top:16px">While my early curiosity explored aviation, drones, and electronics engineering, I'm now channeling that systems mindset into cybersecurity and ethical hacking. You can find my work as <strong>Salih Infosec</strong> (<strong>salih.infosec</strong>) on Instagram, my repositories on <strong>GitHub</strong>, and my builds on <strong>Tech Warden</strong>.</p>
+        </div>
+        <div class="bento-box">
+          <div class="section-label mono" style="margin-bottom:14px">Snapshot</div>
+          <ul class="spec-list">
+            <li><span class="spec-k mono">Handle</span><span class="spec-v mono">salih.infosec</span></li>
+            <li><span class="spec-k mono">Target Role</span><span class="spec-v">Security Architect</span></li>
+            <li><span class="spec-k mono">Core Stack</span><span class="spec-v">Linux, Web & Circuits</span></li>
+            <li><span class="spec-k mono">Channel</span><span class="spec-v">Tech Warden</span></li>
+          </ul>
+        </div>
+      </div>
     </div>
   </section>
 
   <section id="skills">
     <div class="wrap">
       <div class="section-label mono">Capabilities</div>
-      <h2 style="margin-bottom:20px">Skills & Interests</h2>
-      <div class="pills">
-        <span class="pill">Cybersecurity</span>
-        <span class="pill">Ethical Hacking</span>
-        <span class="pill">Security Architecture</span>
-        <span class="pill">Linux</span>
-        <span class="pill">Kali Linux</span>
-        <span class="pill">Raspberry Pi</span>
-        <span class="pill">Arduino</span>
-        <span class="pill">ESP32 / ESP8266</span>
-        <span class="pill">Drones & RC Planes</span>
-        <span class="pill">Electronics Hardware</span>
-        <span class="pill">Circuit Repair</span>
+      <h2 style="margin-bottom:24px">Skills & Interests</h2>
+      <div class="skills-panel">
+        <div class="pills">
+          <span class="pill">Cybersecurity</span>
+          <span class="pill">Ethical Hacking</span>
+          <span class="pill">Security Architecture</span>
+          <span class="pill">Linux</span>
+          <span class="pill">Kali Linux</span>
+          <span class="pill">Raspberry Pi</span>
+          <span class="pill">Arduino</span>
+          <span class="pill">ESP32 / ESP8266</span>
+          <span class="pill">Drones & RC Planes</span>
+          <span class="pill">Electronics Hardware</span>
+          <span class="pill">Circuit Repair</span>
+        </div>
       </div>
     </div>
   </section>
@@ -498,25 +619,41 @@
   <section id="goals">
     <div class="wrap">
       <div class="section-label mono">Roadmap</div>
-      <h2 style="margin-bottom:14px">Goals</h2>
-      <ul class="plain">
-        <li><strong>Become a security architect</strong> — designing resilient systems from the ground up</li>
-        <li><strong>Combine hardware intuition with cybersecurity</strong> — understanding systems from circuits to networks</li>
-        <li><strong>Build and document real projects</strong> — sharing progress through Salih Infosec and Tech Warden</li>
-      </ul>
+      <h2 style="margin-bottom:24px">Goals</h2>
+      <div class="goals-grid">
+        <div class="goal-card">
+          <span class="goal-num mono">01</span>
+          <strong>Become a security architect</strong>
+          <span class="desc">Designing resilient systems from the ground up.</span>
+        </div>
+        <div class="goal-card">
+          <span class="goal-num mono">02</span>
+          <strong>Combine hardware intuition with cybersecurity</strong>
+          <span class="desc">Understanding systems from circuits to networks.</span>
+        </div>
+        <div class="goal-card">
+          <span class="goal-num mono">03</span>
+          <strong>Build and document real projects</strong>
+          <span class="desc">Sharing progress through Salih Infosec and Tech Warden.</span>
+        </div>
+      </div>
     </div>
   </section>
 
   <section id="contact">
     <div class="wrap">
       <div class="section-label mono">Connect</div>
-      <h2 style="margin-bottom:12px">Contact</h2>
-      <p style="margin-bottom:20px">Interested in collaborating, discussing cybersecurity, or talking hardware builds? Reach out below:</p>
-      <div class="btns">
-        <a class="btn" href="https://www.youtube.com/@Techwardenofficial" target="_blank" rel="noopener noreferrer">YouTube</a>
-        <a class="btn" href="https://instagram.com/salih.infosec" target="_blank" rel="me noopener noreferrer">Instagram</a>
-        <a class="btn" href="https://github.com/salihinfosec" target="_blank" rel="me noopener noreferrer">GitHub</a>
-        <a class="btn" href="mailto:salih.infosec@gmail.com">Email</a>
+      <h2 style="margin-bottom:20px">Contact</h2>
+      <div class="contact-box">
+        <div>
+          <h3 style="font-size:1.15rem;margin-bottom:6px">Let's build or talk security</h3>
+          <p style="color:var(--muted);font-size:.94rem">Interested in collaborating, discussing cybersecurity, or talking hardware builds? Reach out below:</p>
+        </div>
+        <div class="btns">
+          <a class="btn" href="https://instagram.com/salih.infosec" target="_blank" rel="me noopener noreferrer">Instagram</a>
+          <a class="btn" href="https://github.com/salihinfosec" target="_blank" rel="me noopener noreferrer">GitHub</a>
+          <a class="btn fill" href="mailto:salih.infosec@gmail.com">Email</a>
+        </div>
       </div>
     </div>
   </section>
@@ -555,3 +692,4 @@
   </script>
 </body>
 </html>
+```[cite: 1]
