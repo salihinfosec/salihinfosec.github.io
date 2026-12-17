@@ -7,7 +7,7 @@
   <title>Salih Infosec (salih.infosec) | Aspiring Security Architect & Builder</title>
   <meta name="description" content="Salih Infosec (salih.infosec) — aspiring security architect with a hands-on background in RC planes, drones, electronics, Arduino, and Raspberry Pi. Creator of Tech Warden.">
   <meta name="author" content="Salih Infosec">
-  <meta name="theme-color" content="#060913">
+  <meta name="theme-color" content="#090d16">
   <link rel="canonical" href="https://salihinfosec.github.io/">
   <meta property="og:type" content="website">
   <meta property="og:title" content="Salih Infosec (salih.infosec) | Cybersecurity & Hardware Portfolio">
@@ -18,7 +18,7 @@
     "@context": "https://schema.org",
     "@type": "Person",
     "name": "Salih Infosec",
-    "alternateName": ["Salih", "salih.infosec"],
+    "alternateName": ["Salih", "salih.infosec", "Mohammed Salih P"],
     "jobTitle": "Aspiring Security Architect",
     "url": "https://salihinfosec.github.io/",
     "sameAs": [
@@ -30,31 +30,26 @@
   </script>
   <style>
     :root {
-      --bg: #060913;
-      --bg-alt: #0b1120;
-      --panel: rgba(15, 23, 42, 0.72);
-      --panel-hover: rgba(22, 33, 58, 0.9);
-      --line: rgba(148, 163, 184, 0.14);
-      --line-strong: rgba(56, 189, 248, 0.42);
+      --bg: #090d16;
+      --panel: #111827;
+      --panel-hover: #162033;
+      --line: #1e293b;
+      --line-glow: rgba(56, 189, 248, 0.45);
       --text: #f1f5f9;
       --muted: #94a3b8;
       --accent: #38bdf8;
-      --accent-2: #22d3ee;
       --accent-soft: rgba(56, 189, 248, 0.12);
       --accent-hover: #7dd3fc;
-      --success: #34d399;
-      --radius: 14px;
+      --radius: 12px;
     }
 
     * { box-sizing: border-box; margin: 0; padding: 0; }
     html { scroll-behavior: smooth; }
     body {
+      background:
+        radial-gradient(ellipse 80% 45% at 50% 0%, rgba(56, 189, 248, 0.14), transparent 60%),
+        var(--bg);
       background-color: var(--bg);
-      background-image:
-        radial-gradient(ellipse 80% 50% at 50% -15%, rgba(56, 189, 248, 0.16), transparent 65%),
-        linear-gradient(rgba(148, 163, 184, 0.03) 1px, transparent 1px),
-        linear-gradient(90deg, rgba(148, 163, 184, 0.03) 1px, transparent 1px);
-      background-size: 100% 100%, 44px 44px, 44px 44px;
       color: var(--text);
       font-family: system-ui, -apple-system, "Segoe UI", Roboto, Inter, sans-serif;
       line-height: 1.7;
@@ -65,41 +60,31 @@
     a { color: var(--accent); text-decoration: none; transition: color .2s ease; }
     a:hover { color: var(--accent-hover); }
     .mono { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
-    .wrap { max-width: 1000px; margin: 0 auto; padding: 0 24px; }
+    .wrap { max-width: 960px; margin: 0 auto; padding: 0 24px; }
 
     /* Navigation */
     nav {
       position: sticky;
       top: 0;
-      background: rgba(6, 9, 19, 0.8);
-      backdrop-filter: blur(14px);
-      -webkit-backdrop-filter: blur(14px);
+      background: rgba(9, 13, 22, 0.85);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
       border-bottom: 1px solid var(--line);
-      z-index: 50;
+      z-index: 20;
     }
     nav .wrap {
       display: flex;
       justify-content: space-between;
       align-items: center;
-      height: 66px;
+      height: 64px;
     }
     nav .logo {
       color: var(--text);
       font-weight: 700;
-      font-size: .98rem;
+      font-size: .96rem;
       letter-spacing: -.01em;
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
     }
-    nav .logo .dot {
-      width: 8px;
-      height: 8px;
-      border-radius: 50%;
-      background: var(--success);
-      box-shadow: 0 0 10px var(--success);
-    }
-    nav .logo span.hl { color: var(--accent); }
+    nav .logo span { color: var(--accent); }
     nav ul {
       display: flex;
       gap: 24px;
@@ -107,11 +92,11 @@
       font-size: .9rem;
       font-weight: 500;
     }
-    nav ul a { color: var(--muted); position: relative; }
-    nav ul a:hover, nav ul a.active { color: var(--text); }
+    nav ul a { color: var(--muted); }
+    nav ul a:hover { color: var(--text); }
     .menu-btn {
       display: none;
-      background: transparent;
+      background: var(--panel);
       border: 1px solid var(--line);
       color: var(--text);
       padding: 6px 10px;
@@ -121,332 +106,192 @@
     }
 
     /* Hero */
-    header.hero { padding: 108px 0 72px; position: relative; }
-    .hero-top {
-      display: flex;
-      align-items: center;
-      gap: 12px;
-      flex-wrap: wrap;
-      margin-bottom: 20px;
-    }
+    header.hero { padding: 104px 0 80px; }
     .badge {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
+      display: inline-block;
       background: var(--accent-soft);
       color: var(--accent);
-      border: 1px solid rgba(56, 189, 248, 0.28);
-      padding: 5px 13px;
+      border: 1px solid rgba(56, 189, 248, 0.25);
+      padding: 4px 12px;
       border-radius: 999px;
-      font-size: .78rem;
+      font-size: .8rem;
       font-weight: 600;
-      letter-spacing: .03em;
-    }
-    .badge.live {
-      color: var(--success);
-      background: rgba(52, 211, 153, 0.1);
-      border-color: rgba(52, 211, 153, 0.28);
-    }
-    h1 {
-      font-size: clamp(2.5rem, 6.2vw, 4.1rem);
-      font-weight: 800;
-      letter-spacing: -.035em;
-      line-height: 1.08;
+      letter-spacing: .02em;
       margin-bottom: 18px;
     }
-    h1 span {
-      background: linear-gradient(120deg, var(--accent), var(--accent-2));
-      -webkit-background-clip: text;
-      background-clip: text;
-      color: transparent;
+    h1 {
+      font-size: clamp(2.4rem, 6vw, 3.85rem);
+      font-weight: 800;
+      letter-spacing: -.03em;
+      line-height: 1.1;
+      margin-bottom: 18px;
     }
+    h1 span { color: var(--accent); }
     .tag {
       color: var(--muted);
       font-size: 1.12rem;
-      max-width: 650px;
-      margin-bottom: 30px;
+      max-width: 640px;
+      margin-bottom: 32px;
     }
     .btns { display: flex; gap: 12px; flex-wrap: wrap; }
     .btn {
       display: inline-flex;
       align-items: center;
-      gap: 8px;
-      padding: 11px 22px;
-      border-radius: 10px;
+      gap: 6px;
+      padding: 11px 20px;
+      border-radius: 8px;
       border: 1px solid var(--line);
       background: var(--panel);
       color: var(--text);
       font-weight: 600;
       font-size: .92rem;
       cursor: pointer;
-      transition: transform .18s ease, border-color .2s ease, background .2s ease;
+      transition: all .2s ease;
     }
     .btn:hover {
       background: var(--panel-hover);
-      border-color: var(--line-strong);
+      border-color: var(--accent);
       color: var(--text);
       transform: translateY(-1px);
     }
     .btn.fill {
-      background: linear-gradient(135deg, var(--accent), var(--accent-2));
-      border-color: transparent;
-      color: #04101d;
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #06121e;
     }
     .btn.fill:hover {
-      filter: brightness(1.08);
-      color: #04101d;
+      background: var(--accent-hover);
+      border-color: var(--accent-hover);
+      color: #06121e;
     }
-
-    /* Live GitHub Stats Bar */
-    .stats-bar {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
-      gap: 14px;
-      margin-top: 44px;
-    }
-    .stat {
-      background: var(--panel);
-      border: 1px solid var(--line);
-      border-radius: 12px;
-      padding: 16px 18px;
-      backdrop-filter: blur(8px);
-    }
-    .stat-val {
-      font-size: 1.55rem;
-      font-weight: 800;
-      color: var(--text);
-      line-height: 1.2;
-    }
-    .stat-lbl {
-      font-size: .78rem;
-      color: var(--muted);
-      text-transform: uppercase;
-      letter-spacing: .06em;
-      margin-top: 2px;
+    .btn.sm {
+      padding: 7px 13px;
+      font-size: .82rem;
+      border-radius: 7px;
     }
 
     /* Sections */
-    section { padding: 72px 0; border-top: 1px solid var(--line); }
+    section { padding: 68px 0; border-top: 1px solid var(--line); }
     .section-head {
       display: flex;
       justify-content: space-between;
       align-items: flex-end;
       gap: 16px;
       flex-wrap: wrap;
-      margin-bottom: 26px;
+      margin-bottom: 24px;
     }
     .section-label {
       font-size: .78rem;
       text-transform: uppercase;
-      letter-spacing: .12em;
+      letter-spacing: .1em;
       color: var(--accent);
       font-weight: 700;
       margin-bottom: 6px;
     }
     h2 {
-      font-size: 1.75rem;
-      font-weight: 750;
+      font-size: 1.68rem;
+      font-weight: 700;
       letter-spacing: -.02em;
     }
     p { color: #cbd5e1; }
 
-    /* About split */
-    .about-grid {
-      display: grid;
-      grid-template-columns: 1.5fr 1fr;
-      gap: 24px;
-      align-items: start;
-    }
-    .terminal {
-      background: #03060d;
-      border: 1px solid var(--line);
-      border-radius: var(--radius);
-      overflow: hidden;
-      font-size: .84rem;
-    }
-    .terminal-bar {
-      display: flex;
-      align-items: center;
-      gap: 6px;
-      padding: 10px 14px;
-      background: rgba(15, 23, 42, 0.9);
-      border-bottom: 1px solid var(--line);
-      color: var(--muted);
-      font-size: .76rem;
-    }
-    .t-dot { width: 9px; height: 9px; border-radius: 50%; }
-    .terminal-body { padding: 16px; line-height: 1.75; color: #cbd5e1; }
-    .t-prompt { color: var(--success); }
-    .t-cmd { color: var(--accent); }
-    .t-key { color: #94a3b8; }
-
-    /* Skills Pills */
-    .skills-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
-      gap: 16px;
-    }
-    .skill-group {
+    /* Pills */
+    .pills { display: flex; flex-wrap: wrap; gap: 10px; }
+    .pill {
       background: var(--panel);
       border: 1px solid var(--line);
-      border-radius: var(--radius);
-      padding: 20px;
-    }
-    .skill-group h3 {
-      font-size: .88rem;
-      text-transform: uppercase;
-      letter-spacing: .07em;
-      color: var(--accent);
-      margin-bottom: 14px;
-    }
-    .pills { display: flex; flex-wrap: wrap; gap: 8px; }
-    .pill {
-      background: rgba(2, 6, 23, 0.65);
-      border: 1px solid var(--line);
-      padding: 5px 12px;
+      padding: 6px 14px;
       border-radius: 8px;
-      font-size: .84rem;
+      font-size: .86rem;
       color: #e2e8f0;
       font-weight: 500;
     }
 
-    /* Filter Tabs */
+    /* Filter Bar */
     .filters { display: flex; gap: 8px; flex-wrap: wrap; }
     .filter-btn {
       background: var(--panel);
       border: 1px solid var(--line);
       color: var(--muted);
-      padding: 6px 14px;
-      border-radius: 999px;
+      padding: 6px 13px;
+      border-radius: 8px;
       font-size: .82rem;
       font-weight: 600;
       cursor: pointer;
       transition: all .2s ease;
     }
-    .filter-btn:hover { color: var(--text); border-color: var(--line-strong); }
+    .filter-btn:hover { color: var(--text); border-color: var(--accent); }
     .filter-btn.active {
       background: var(--accent-soft);
       color: var(--accent);
-      border-color: var(--line-strong);
+      border-color: var(--line-glow);
     }
 
-    /* Cards & Repo Grid */
+    /* Cards & Grid */
     .grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(275px, 1fr));
       gap: 18px;
     }
     .card {
       background: var(--panel);
       border: 1px solid var(--line);
       border-radius: var(--radius);
-      padding: 22px;
+      padding: 24px;
       display: flex;
       flex-direction: column;
       gap: 10px;
-      backdrop-filter: blur(8px);
       transition: border-color .2s ease, transform .2s ease, background .2s ease;
     }
     .card:hover {
-      border-color: var(--line-strong);
+      border-color: var(--line-glow);
       background: var(--panel-hover);
-      transform: translateY(-3px);
+      transform: translateY(-2px);
     }
-    .card-top {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 10px;
-    }
+    .card.hidden { display: none; }
+    .card h3 { font-size: 1.08rem; color: var(--text); }
+    .card p { color: var(--muted); font-size: .93rem; flex: 1; }
     .meta {
-      font-size: .74rem;
+      font-size: .76rem;
       color: var(--accent);
-      font-weight: 700;
+      font-weight: 600;
       text-transform: uppercase;
-      letter-spacing: .06em;
+      letter-spacing: .05em;
     }
-    .card h3 {
-      font-size: 1.08rem;
-      color: var(--text);
-      word-break: break-word;
-    }
-    .card p {
-      color: var(--muted);
-      font-size: .92rem;
-      flex: 1;
-    }
-    .card-foot {
+    .stack {
       display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 10px;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 4px;
+    }
+    .stack span {
+      font-size: .75rem;
+      color: #cbd5e1;
+      background: rgba(9, 13, 22, 0.75);
+      border: 1px solid var(--line);
+      padding: 2px 8px;
+      border-radius: 6px;
+    }
+    .card-actions {
+      display: flex;
+      gap: 8px;
       flex-wrap: wrap;
       padding-top: 12px;
+      margin-top: 4px;
       border-top: 1px solid var(--line);
-      font-size: .8rem;
-      color: var(--muted);
-    }
-    .lang { display: inline-flex; align-items: center; gap: 6px; color: #e2e8f0; }
-    .lang-dot { width: 9px; height: 9px; border-radius: 50%; background: var(--accent); }
-    .repo-stats { display: inline-flex; gap: 12px; align-items: center; }
-    .repo-links { display: inline-flex; gap: 12px; font-weight: 600; font-size: .84rem; }
-
-    /* Loading Skeleton */
-    .skeleton {
-      height: 180px;
-      border-radius: var(--radius);
-      border: 1px solid var(--line);
-      background: linear-gradient(90deg, rgba(15,23,42,.55) 25%, rgba(30,41,59,.7) 50%, rgba(15,23,42,.55) 75%);
-      background-size: 200% 100%;
-      animation: shimmer 1.4s infinite;
-    }
-    @keyframes shimmer {
-      0% { background-position: 200% 0; }
-      100% { background-position: -200% 0; }
     }
 
     /* Goals List */
     ul.plain { list-style: none; }
     ul.plain li {
-      padding: 16px 0;
+      padding: 14px 0;
       border-bottom: 1px solid var(--line);
       color: var(--muted);
-      display: flex;
-      gap: 12px;
-      align-items: baseline;
     }
-    ul.plain li .idx { color: var(--accent); font-weight: 700; font-size: .85rem; }
     ul.plain li strong { color: var(--text); }
     ul.plain li:last-child { border: 0; }
 
-    /* Reveal Animation */
-    .reveal {
-      opacity: 0;
-      transform: translateY(16px);
-      transition: opacity .55s ease, transform .55s ease;
-    }
-    .reveal.show { opacity: 1; transform: translateY(0); }
-
-    /* Toast */
-    .toast {
-      position: fixed;
-      bottom: 24px;
-      right: 24px;
-      background: #0f172a;
-      color: var(--text);
-      border: 1px solid var(--line-strong);
-      padding: 10px 16px;
-      border-radius: 10px;
-      font-size: .86rem;
-      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.4);
-      opacity: 0;
-      transform: translateY(10px);
-      pointer-events: none;
-      transition: all .25s ease;
-      z-index: 100;
-    }
-    .toast.show { opacity: 1; transform: translateY(0); }
-
+    /* Footer */
     footer {
       padding: 36px 0;
       border-top: 1px solid var(--line);
@@ -455,27 +300,24 @@
       text-align: center;
     }
 
-    @media (max-width: 780px) {
-      .about-grid { grid-template-columns: 1fr; }
-    }
     @media (max-width: 640px) {
       nav ul {
         display: none;
         position: absolute;
-        top: 66px;
+        top: 64px;
         left: 0;
         right: 0;
         flex-direction: column;
         gap: 0;
-        background: rgba(6, 9, 19, 0.96);
+        background: rgba(9, 13, 22, 0.96);
         border-bottom: 1px solid var(--line);
-        padding: 10px 24px 16px;
+        padding: 8px 24px 16px;
       }
       nav ul.open { display: flex; }
       nav ul li { padding: 10px 0; border-bottom: 1px solid var(--line); }
       nav ul li:last-child { border-bottom: 0; }
       .menu-btn { display: inline-flex; }
-      header.hero { padding: 78px 0 54px; }
+      header.hero { padding: 76px 0 60px; }
     }
   </style>
 </head>
@@ -483,8 +325,8 @@
 
   <nav>
     <div class="wrap">
-      <a class="logo mono" href="#top"><span class="dot" aria-hidden="true"></span>salih<span class="hl">.infosec</span></a>
-      <button class="menu-btn" id="menuBtn" aria-label="Toggle menu" aria-expanded="false">☰</button>
+      <a class="logo mono" href="#top">salih<span>.infosec</span></a>
+      <button class="menu-btn" id="menuBtn" aria-label="Toggle navigation" aria-expanded="false">☰</button>
       <ul id="navMenu">
         <li><a href="#about">About</a></li>
         <li><a href="#skills">Skills</a></li>
@@ -497,217 +339,195 @@
 
   <header class="hero" id="top">
     <div class="wrap">
-      <div class="hero-top">
-        <span class="badge mono">Aspiring Security Architect</span>
-        <span class="badge live mono" id="ghStatus">● Syncing GitHub...</span>
-      </div>
+      <span class="badge mono">Aspiring Security Architect</span>
       <h1>Salih <span>Infosec</span></h1>
-      <p class="tag" id="heroTag">Building a foundation in cybersecurity and system architecture—backed by hands-on experience crafting RC planes, drones, circuits, and embedded hardware projects.</p>
+      <p class="tag">Building a foundation in cybersecurity and system architecture—backed by hands-on experience crafting RC planes, drones, circuits, and embedded hardware projects.</p>
       <div class="btns">
         <a class="btn fill" href="#projects">Explore Projects</a>
-        <a class="btn" href="https://github.com/salihinfosec" target="_blank" rel="me noopener noreferrer">GitHub Profile</a>
+        <a class="btn" href="https://github.com/salihinfosec" target="_blank" rel="me noopener noreferrer">GitHub</a>
         <a class="btn" href="https://www.youtube.com/@Techwardenofficial" target="_blank" rel="noopener noreferrer">Tech Warden YouTube</a>
         <a class="btn" href="#contact">Contact</a>
-      </div>
-
-      <div class="stats-bar" aria-label="Live GitHub statistics">
-        <div class="stat">
-          <div class="stat-val mono" id="statRepos">—</div>
-          <div class="stat-lbl">Public Repos</div>
-        </div>
-        <div class="stat">
-          <div class="stat-val mono" id="statFollowers">—</div>
-          <div class="stat-lbl">Followers</div>
-        </div>
-        <div class="stat">
-          <div class="stat-val mono" id="statStars">—</div>
-          <div class="stat-lbl">Total Stars</div>
-        </div>
-        <div class="stat">
-          <div class="stat-val mono" id="statUpdated">—</div>
-          <div class="stat-lbl">Last Active</div>
-        </div>
       </div>
     </div>
   </header>
 
-  <section id="about" class="reveal">
+  <section id="about">
     <div class="wrap">
       <div class="section-label mono">Background</div>
-      <h2 style="margin-bottom:22px">About</h2>
-      <div class="about-grid">
-        <div>
-          <p>I'm Salih—a hands-on builder working toward becoming a <strong>security architect</strong>. I started out constructing RC planes and drones from scratch, repairing circuits, and prototyping with Arduino and Raspberry Pi. Taking hardware apart and understanding how physical and digital systems behave in the real world shaped how I think about architecture, failure modes, and security.</p>
-          <p style="margin-top:14px">While my early curiosity explored aviation, drones, and electronics engineering, I'm now channeling that systems mindset into cybersecurity and ethical hacking. You can find my work as <strong>Salih Infosec</strong> (<strong>salih.infosec</strong>) on Instagram, my repositories on <strong>GitHub</strong>, and my builds on <strong>Tech Warden</strong>.</p>
-        </div>
-        <div class="terminal mono" aria-label="Profile summary">
-          <div class="terminal-bar">
-            <span class="t-dot" style="background:#ef4444"></span>
-            <span class="t-dot" style="background:#f59e0b"></span>
-            <span class="t-dot" style="background:#22c55e"></span>
-            <span style="margin-left:6px">salih@infosec:~$ whoami</span>
-          </div>
-          <div class="terminal-body">
-            <div><span class="t-prompt">➜</span> <span class="t-cmd">cat</span> profile.json</div>
-            <div>{</div>
-            <div>  <span class="t-key">"handle":</span> "salih.infosec",</div>
-            <div>  <span class="t-key">"github":</span> "salihinfosec",</div>
-            <div>  <span class="t-key">"channel":</span> "Tech Warden",</div>
-            <div>  <span class="t-key">"focus":</span> ["Security", "Hardware"],</div>
-            <div>  <span class="t-key">"goal":</span> "Security Architect"</div>
-            <div>}</div>
-          </div>
-        </div>
-      </div>
+      <h2 style="margin-bottom:20px">About</h2>
+      <p>I'm Salih—a hands-on builder working toward becoming a <strong>security architect</strong>. I started out constructing RC planes and drones from scratch, repairing circuits, and prototyping with Arduino and Raspberry Pi. Taking hardware apart and understanding how physical and digital systems behave in the real world shaped how I think about architecture, failure modes, and security.</p>
+      <p style="margin-top:14px">While my early curiosity explored aviation, drones, and electronics engineering, I'm now channeling that systems mindset into cybersecurity and ethical hacking. You can find my work as <strong>Salih Infosec</strong> (<strong>salih.infosec</strong>) on Instagram, my repositories on <strong>GitHub</strong>, and my builds on <strong>Tech Warden</strong>.</p>
     </div>
   </section>
 
-  <section id="skills" class="reveal">
+  <section id="skills">
     <div class="wrap">
       <div class="section-label mono">Capabilities</div>
-      <h2 style="margin-bottom:22px">Skills & Interests</h2>
-      <div class="skills-grid">
-        <div class="skill-group">
-          <h3 class="mono">Security & Systems</h3>
-          <div class="pills">
-            <span class="pill">Cybersecurity</span>
-            <span class="pill">Ethical Hacking</span>
-            <span class="pill">Security Architecture</span>
-            <span class="pill">Linux</span>
-            <span class="pill">Kali Linux</span>
-          </div>
-        </div>
-        <div class="skill-group">
-          <h3 class="mono">Hardware & Embedded</h3>
-          <div class="pills">
-            <span class="pill">Raspberry Pi</span>
-            <span class="pill">Arduino</span>
-            <span class="pill">ESP32 / ESP8266</span>
-            <span class="pill">Electronics Hardware</span>
-            <span class="pill">Circuit Repair</span>
-          </div>
-        </div>
-        <div class="skill-group">
-          <h3 class="mono">Flight & Creation</h3>
-          <div class="pills">
-            <span class="pill">Drones & RC Planes</span>
-            <span class="pill">Prototyping</span>
-            <span class="pill">Technical Documentation</span>
-            <span class="pill">Tech Warden</span>
-          </div>
-        </div>
+      <h2 style="margin-bottom:20px">Skills & Interests</h2>
+      <div class="pills">
+        <span class="pill">Cybersecurity</span>
+        <span class="pill">Ethical Hacking</span>
+        <span class="pill">Security Architecture</span>
+        <span class="pill">Linux</span>
+        <span class="pill">Kali Linux</span>
+        <span class="pill">Raspberry Pi</span>
+        <span class="pill">Arduino</span>
+        <span class="pill">ESP32 / ESP8266</span>
+        <span class="pill">Drones & RC Planes</span>
+        <span class="pill">Electronics Hardware</span>
+        <span class="pill">Circuit Repair</span>
       </div>
     </div>
   </section>
 
-  <section id="projects" class="reveal">
+  <section id="projects">
     <div class="wrap">
       <div class="section-head">
         <div>
-          <div class="section-label mono">Live from GitHub</div>
-          <h2>Projects & Repositories</h2>
+          <div class="section-label mono">GitHub & Builds</div>
+          <h2>Projects</h2>
         </div>
-        <div class="filters" id="repoFilters" role="tablist" aria-label="Filter repositories by language">
-          <button class="filter-btn active" data-lang="ALL">All</button>
+        <div class="filters" role="group" aria-label="Filter projects by category">
+          <button class="filter-btn active" data-filter="all">All</button>
+          <button class="filter-btn" data-filter="security">Security & Networking</button>
+          <button class="filter-btn" data-filter="electronics">Electronics</button>
+          <button class="filter-btn" data-filter="media">Channel</button>
         </div>
       </div>
 
-      <div class="grid" id="repoGrid">
-        <div class="skeleton" aria-hidden="true"></div>
-        <div class="skeleton" aria-hidden="true"></div>
-        <div class="skeleton" aria-hidden="true"></div>
-      </div>
+      <div class="grid" id="projectsGrid">
+        <!-- 1. 555 Timer Explorable -->
+        <article class="card" data-category="electronics">
+          <div class="meta mono">Electronics · HTML</div>
+          <h3>555-timer-explorable</h3>
+          <p>Interactive 555 Timer & RC circuit explorable—play with R1, R2, C, and Vcc sliders, duty cycle, and live oscilloscope waveforms.</p>
+          <div class="stack mono">
+            <span>555 Timer</span>
+            <span>RC Circuits</span>
+            <span>Waveforms</span>
+          </div>
+          <div class="card-actions">
+            <a class="btn sm fill" href="https://salihinfosec.github.io/555-timer-explorable/" target="_blank" rel="noopener noreferrer">Open Demo</a>
+            <a class="btn sm" href="https://github.com/salihinfosec/555-timer-explorable" target="_blank" rel="noopener noreferrer">GitHub Repo</a>
+          </div>
+        </article>
 
-      <p id="repoNote" style="margin-top:18px;color:var(--muted);font-size:.88rem">
-        Fetching latest repositories from <a href="https://github.com/salihinfosec" target="_blank" rel="noopener noreferrer">github.com/salihinfosec</a>...
-      </p>
+        <!-- 2. Password Entropy Explorable -->
+        <article class="card" data-category="security">
+          <div class="meta mono">Security · HTML</div>
+          <h3>password-entropy-explorable</h3>
+          <p>Interactive explorable visualizing password length vs. character set complexity, entropy bits, and brute-force crack times.</p>
+          <div class="stack mono">
+            <span>Auth Security</span>
+            <span>Entropy</span>
+            <span>Brute-Force</span>
+          </div>
+          <div class="card-actions">
+            <a class="btn sm fill" href="https://salihinfosec.github.io/password-entropy-explorable/" target="_blank" rel="noopener noreferrer">Open Demo</a>
+            <a class="btn sm" href="https://github.com/salihinfosec/password-entropy-explorable" target="_blank" rel="noopener noreferrer">GitHub Repo</a>
+          </div>
+        </article>
 
-      <!-- Core Focus Areas -->
-      <div style="margin-top:46px">
-        <div class="section-label mono">Focus Areas</div>
-        <h2 style="margin-bottom:20px">What I Build & Explore</h2>
-        <div class="grid">
-          <div class="card">
-            <div class="meta mono">Security</div>
-            <h3>Cybersecurity & Ethical Hacking</h3>
-            <p>Practicing Linux, Kali Linux, network fundamentals, and vulnerability discovery on the path toward security architecture.</p>
+        <!-- 3. Subnet Mask Explorable -->
+        <article class="card" data-category="security">
+          <div class="meta mono">Networking · HTML</div>
+          <h3>subnet-mask-explorable</h3>
+          <p>Interactive explorable visualizing IPv4 CIDR prefixes, subnet masks, usable hosts, and network boundaries.</p>
+          <div class="stack mono">
+            <span>IPv4</span>
+            <span>CIDR</span>
+            <span>Subnetting</span>
           </div>
-          <div class="card">
-            <div class="meta mono">Hardware & Flight</div>
-            <h3>RC Planes, Drones & Embedded</h3>
-            <p>Hands-on builds with RC aircraft, drones, discrete circuits, Arduino, ESP32, and Raspberry Pi—bridging hardware and code.</p>
+          <div class="card-actions">
+            <a class="btn sm fill" href="https://salihinfosec.github.io/subnet-mask-explorable/" target="_blank" rel="noopener noreferrer">Open Demo</a>
+            <a class="btn sm" href="https://github.com/salihinfosec/subnet-mask-explorable" target="_blank" rel="noopener noreferrer">GitHub Repo</a>
           </div>
-          <div class="card">
-            <div class="meta mono">Media</div>
-            <h3>Tech Warden</h3>
-            <p>My YouTube channel documenting tech, electronics, and security projects with a clean, engineering-focused approach.</p>
-            <div class="card-foot">
-              <span class="mono">YouTube</span>
-              <a href="https://www.youtube.com/@Techwardenofficial" target="_blank" rel="noopener noreferrer">Watch Channel →</a>
-            </div>
+        </article>
+
+        <!-- 4. Hash Salt Lab -->
+        <article class="card" data-category="security">
+          <div class="meta mono">Cryptography · HTML</div>
+          <h3>hash-salt-lab</h3>
+          <p>An interactive, single-page cybersecurity explorable that demonstrates cryptographic hashing, rainbow table vulnerabilities, per-user salting, and key-stretching defenses in real time.</p>
+          <div class="stack mono">
+            <span>Hashing</span>
+            <span>Salting</span>
+            <span>Key Stretching</span>
           </div>
-        </div>
+          <div class="card-actions">
+            <a class="btn sm fill" href="https://salihinfosec.github.io/hash-salt-lab/" target="_blank" rel="noopener noreferrer">Open Demo</a>
+            <a class="btn sm" href="https://github.com/salihinfosec/hash-salt-lab" target="_blank" rel="noopener noreferrer">GitHub Repo</a>
+          </div>
+        </article>
+
+        <!-- 5. Phishing URL Dissector -->
+        <article class="card" data-category="security">
+          <div class="meta mono">Web Security · HTML</div>
+          <h3>phishing-url-dissector</h3>
+          <p>An interactive cybersecurity explorable that breaks down URLs into their real anatomy (scheme, subdomain, registered domain, path, and query parameters) and highlights phishing tricks.</p>
+          <div class="stack mono">
+            <span>URL Anatomy</span>
+            <span>Phishing</span>
+            <span>Threat Analysis</span>
+          </div>
+          <div class="card-actions">
+            <a class="btn sm fill" href="https://salihinfosec.github.io/phishing-url-dissector/" target="_blank" rel="noopener noreferrer">Open Demo</a>
+            <a class="btn sm" href="https://github.com/salihinfosec/phishing-url-dissector" target="_blank" rel="noopener noreferrer">GitHub Repo</a>
+          </div>
+        </article>
+
+        <!-- 6. Tech Warden -->
+        <article class="card" data-category="media">
+          <div class="meta mono">Media</div>
+          <h3>Tech Warden</h3>
+          <p>My YouTube channel documenting tech, electronics, and security projects with a clean, engineering-focused approach.</p>
+          <div class="stack mono">
+            <span>YouTube</span>
+            <span>Electronics</span>
+            <span>Security</span>
+          </div>
+          <div class="card-actions">
+            <a class="btn sm fill" href="https://www.youtube.com/@Techwardenofficial" target="_blank" rel="noopener noreferrer">Watch on YouTube</a>
+            <a class="btn sm" href="https://github.com/salihinfosec" target="_blank" rel="noopener noreferrer">GitHub Profile</a>
+          </div>
+        </article>
       </div>
     </div>
   </section>
 
-  <section id="goals" class="reveal">
+  <section id="goals">
     <div class="wrap">
       <div class="section-label mono">Roadmap</div>
       <h2 style="margin-bottom:14px">Goals</h2>
       <ul class="plain">
-        <li><span class="idx mono">01</span><div><strong>Become a security architect</strong> — designing resilient systems from the ground up.</div></li>
-        <li><span class="idx mono">02</span><div><strong>Combine hardware intuition with cybersecurity</strong> — understanding systems from circuits to networks.</div></li>
-        <li><span class="idx mono">03</span><div><strong>Build and document real projects</strong> — sharing progress through Salih Infosec, GitHub, and Tech Warden.</div></li>
+        <li><strong>Become a security architect</strong> — designing resilient systems from the ground up</li>
+        <li><strong>Combine hardware intuition with cybersecurity</strong> — understanding systems from circuits to networks</li>
+        <li><strong>Build and document real projects</strong> — sharing progress through Salih Infosec and Tech Warden</li>
       </ul>
     </div>
   </section>
 
-  <section id="contact" class="reveal">
+  <section id="contact">
     <div class="wrap">
       <div class="section-label mono">Connect</div>
       <h2 style="margin-bottom:12px">Contact</h2>
-      <p style="margin-bottom:22px">Interested in collaborating, discussing cybersecurity, or talking hardware builds? Reach out below:</p>
+      <p style="margin-bottom:20px">Interested in collaborating, discussing cybersecurity, or talking hardware builds? Reach out below:</p>
       <div class="btns">
-        <a class="btn fill" href="mailto:salih.infosec@gmail.com">Email Me</a>
-        <button class="btn" id="copyEmailBtn" type="button">Copy Email</button>
-        <a class="btn" href="https://github.com/salihinfosec" target="_blank" rel="me noopener noreferrer">GitHub</a>
-        <a class="btn" href="https://instagram.com/salih.infosec" target="_blank" rel="me noopener noreferrer">Instagram</a>
         <a class="btn" href="https://www.youtube.com/@Techwardenofficial" target="_blank" rel="noopener noreferrer">YouTube</a>
+        <a class="btn" href="https://instagram.com/salih.infosec" target="_blank" rel="me noopener noreferrer">Instagram</a>
+        <a class="btn" href="https://github.com/salihinfosec" target="_blank" rel="me noopener noreferrer">GitHub</a>
+        <a class="btn" href="mailto:salih.infosec@gmail.com">Email</a>
       </div>
     </div>
   </section>
 
   <footer>
-    <div class="wrap">© <span id="year">2026</span> Salih Infosec (salih.infosec). Built with live GitHub integration.</div>
+    <div class="wrap">© 2026 Salih Infosec (salih.infosec). All rights reserved.</div>
   </footer>
 
-  <div class="toast" id="toast" role="status" aria-live="polite"></div>
-
   <script>
-    const GITHUB_USER = "salihinfosec";
-    const LANG_COLORS = {
-      Python: "#3572A5",
-      JavaScript: "#f1e05a",
-      TypeScript: "#3178c6",
-      HTML: "#e34c26",
-      CSS: "#563d7c",
-      C: "#555555",
-      "C++": "#f34b7d",
-      Shell: "#89e051",
-      Go: "#00ADD8",
-      Rust: "#dea584",
-      Java: "#b07219"
-    };
-
-    const $ = (id) => document.getElementById(id);
-
-    // Dynamic year
-    $("year").textContent = new Date().getFullYear();
-
-    // Mobile nav toggle
-    const menuBtn = $("menuBtn");
-    const navMenu = $("navMenu");
+    const menuBtn = document.getElementById("menuBtn");
+    const navMenu = document.getElementById("navMenu");
     menuBtn.addEventListener("click", () => {
       const open = navMenu.classList.toggle("open");
       menuBtn.setAttribute("aria-expanded", String(open));
@@ -719,179 +539,19 @@
       })
     );
 
-    // Toast + Copy Email
-    function showToast(msg) {
-      const t = $("toast");
-      t.textContent = msg;
-      t.classList.add("show");
-      setTimeout(() => t.classList.remove("show"), 2400);
-    }
-    $("copyEmailBtn").addEventListener("click", async () => {
-      try {
-        await navigator.clipboard.writeText("salih.infosec@gmail.com");
-        showToast("Copied salih.infosec@gmail.com");
-      } catch {
-        showToast("Email: salih.infosec@gmail.com");
-      }
+    const filterButtons = document.querySelectorAll(".filter-btn");
+    const projectCards = document.querySelectorAll("#projectsGrid .card");
+    filterButtons.forEach((btn) => {
+      btn.addEventListener("click", () => {
+        filterButtons.forEach((b) => b.classList.remove("active"));
+        btn.classList.add("active");
+        const filter = btn.dataset.filter;
+        projectCards.forEach((card) => {
+          const match = filter === "all" || card.dataset.category === filter;
+          card.classList.toggle("hidden", !match);
+        });
+      });
     });
-
-    // Scroll reveal
-    const observer = new IntersectionObserver(
-      (entries) => {
-        entries.forEach((e) => {
-          if (e.isIntersecting) {
-            e.target.classList.add("show");
-            observer.unobserve(e.target);
-          }
-        });
-      },
-      { threshold: 0.1 }
-    );
-    document.querySelectorAll(".reveal").forEach((el) => observer.observe(el));
-
-    // Relative time helper
-    function timeAgo(iso) {
-      if (!iso) return "—";
-      const diff = Date.now() - new Date(iso).getTime();
-      const days = Math.floor(diff / 86400000);
-      if (days <= 0) return "Today";
-      if (days === 1) return "1d ago";
-      if (days < 30) return `${days}d ago`;
-      const months = Math.floor(days / 30);
-      if (months < 12) return `${months}mo ago`;
-      return `${Math.floor(months / 12)}y ago`;
-    }
-
-    function escapeHtml(str) {
-      return String(str || "").replace(/[&<>"']/g, (m) => (
-        { "&": "&", "<": "<", ">": ">", '"': """, "'": "'" }[m]
-      ));
-    }
-
-    // Render repositories
-    let allRepos = [];
-    function renderRepos(filterLang = "ALL") {
-      const grid = $("repoGrid");
-      const list = filterLang === "ALL"
-        ? allRepos
-        : allRepos.filter((r) => (r.language || "Other") === filterLang);
-
-      if (!list.length) {
-        grid.innerHTML = `
-          <div class="card">
-            <div class="meta mono">GitHub</div>
-            <h3>No repositories found</h3>
-            <p>Check back soon or visit the GitHub profile directly for upcoming projects.</p>
-            <div class="card-foot">
-              <a href="https://github.com/${GITHUB_USER}" target="_blank" rel="noopener noreferrer">Open GitHub →</a>
-            </div>
-          </div>`;
-        return;
-      }
-
-      grid.innerHTML = list.map((repo) => {
-        const lang = repo.language || "Other";
-        const color = LANG_COLORS[repo.language] || "#38bdf8";
-        const desc = repo.description
-          ? escapeHtml(repo.description)
-          : "Project repository on GitHub. Click through to view source code and documentation.";
-        const demoLink = repo.homepage
-          ? `<a href="${escapeHtml(repo.homepage)}" target="_blank" rel="noopener noreferrer">Live</a>`
-          : "";
-        return `
-          <article class="card">
-            <div class="card-top">
-              <span class="meta mono">${repo.fork ? "Fork" : "Repository"}</span>
-              <span class="mono" style="font-size:.74rem;color:var(--muted)">Updated ${timeAgo(repo.pushed_at)}</span>
-            </div>
-            <h3>${escapeHtml(repo.name)}</h3>
-            <p>${desc}</p>
-            <div class="card-foot">
-              <span class="lang"><span class="lang-dot" style="background:${color}"></span>${escapeHtml(lang)}</span>
-              <span class="repo-stats mono">
-                <span title="Stars">★ ${repo.stargazers_count}</span>
-                <span title="Forks">⑂ ${repo.forks_count}</span>
-              </span>
-            </div>
-            <div class="repo-links" style="margin-top:2px">
-              <a href="${escapeHtml(repo.html_url)}" target="_blank" rel="noopener noreferrer">Source Code →</a>
-              ${demoLink}
-            </div>
-          </article>`;
-      }).join("");
-    }
-
-    function buildFilters(repos) {
-      const counts = {};
-      repos.forEach((r) => {
-        const l = r.language || "Other";
-        counts[l] = (counts[l] || 0) + 1;
-      });
-      const langs = Object.keys(counts).sort((a, b) => counts[b] - counts[a]).slice(0, 5);
-      const bar = $("repoFilters");
-      bar.innerHTML = `<button class="filter-btn active" data-lang="ALL">All (${repos.length})</button>` +
-        langs.map((l) => `<button class="filter-btn" data-lang="${escapeHtml(l)}">${escapeHtml(l)} (${counts[l]})</button>`).join("");
-
-      bar.querySelectorAll(".filter-btn").forEach((btn) => {
-        btn.addEventListener("click", () => {
-          bar.querySelectorAll(".filter-btn").forEach((b) => b.classList.remove("active"));
-          btn.classList.add("active");
-          renderRepos(btn.dataset.lang);
-        });
-      });
-    }
-
-    // Load live GitHub data
-    async function loadGitHub() {
-      try {
-        const [profileRes, reposRes] = await Promise.all([
-          fetch(`https://api.github.com/users/${GITHUB_USER}`),
-          fetch(`https://api.github.com/users/${GITHUB_USER}/repos?sort=pushed&per_page=100`)
-        ]);
-        if (!profileRes.ok || !reposRes.ok) throw new Error("GitHub API limit or error");
-
-        const profile = await profileRes.json();
-        const repos = await reposRes.json();
-
-        // Update hero bio if set on GitHub
-        if (profile.bio && profile.bio.trim().length > 10) {
-          $("heroTag").textContent = profile.bio.trim();
-        }
-
-        // Compute total stars and latest activity
-        const totalStars = repos.reduce((sum, r) => sum + (r.stargazers_count || 0), 0);
-        const latestPush = repos[0]?.pushed_at || profile.updated_at;
-
-        $("statRepos").textContent = profile.public_repos ?? repos.length;
-        $("statFollowers").textContent = profile.followers ?? 0;
-        $("statStars").textContent = totalStars;
-        $("statUpdated").textContent = timeAgo(latestPush);
-        $("ghStatus").textContent = "● GitHub Synced";
-
-        // Prioritize non-fork repos, then show up to 9 most recently pushed
-        allRepos = repos
-          .sort((a, b) => (a.fork - b.fork) || new Date(b.pushed_at) - new Date(a.pushed_at))
-          .slice(0, 9);
-
-        buildFilters(allRepos);
-        renderRepos("ALL");
-        $("repoNote").innerHTML = `Showing live repositories from <a href="https://github.com/${GITHUB_USER}?tab=repositories" target="_blank" rel="noopener noreferrer">github.com/${GITHUB_USER}</a>.`;
-      } catch (err) {
-        $("ghStatus").textContent = "● GitHub Offline";
-        $("repoGrid").innerHTML = `
-          <div class="card">
-            <div class="meta mono">GitHub</div>
-            <h3>View Repositories on GitHub</h3>
-            <p>Live GitHub data could not be loaded right now (rate limit or offline). Visit the profile directly to explore all current repositories.</p>
-            <div class="card-foot">
-              <a href="https://github.com/${GITHUB_USER}?tab=repositories" target="_blank" rel="noopener noreferrer">Browse github.com/${GITHUB_USER} →</a>
-            </div>
-          </div>`;
-        $("repoNote").innerHTML = `Fallback view shown. <a href="https://github.com/${GITHUB_USER}" target="_blank" rel="noopener noreferrer">Open GitHub directly</a>.`;
-      }
-    }
-
-    loadGitHub();
   </script>
 </body>
 </html>
