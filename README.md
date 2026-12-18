@@ -13,7 +13,6 @@ Aspiring cybersecurity professional and electronics enthusiast focused on taking
 ## Sections & Highlights
 - **Hardware — Electronics & Robotics:** Circuit-to-code builds using Arduino, ESP32, ESP8266, and Raspberry Pi.
 - **Security — Cybersecurity & Ethical Hacking:** Defensive mindset and vulnerability discovery workflows using Linux and Kali Linux.
-- **YouTube — Tech Warden:** Dark, clean tech, electronics, and security videos.
 - **Goals:** Become a security architect, build impressive electronics projects, and develop a recognizable technical identity.
 
 ## Copyright
