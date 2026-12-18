@@ -433,8 +433,20 @@
       header.hero { padding: 56px 0 48px; }
       section { padding: 48px 0; }
       .bento-box, .contact-box { padding: 20px; }
-      .hero .btns .btn,
-      .contact-box .btns .btn { flex: 1 1 calc(50% - 5px); }
+
+      .hero .btns .btn { flex: 1 1 calc(50% - 5px); }
+      .contact-box .btns {
+        width: 100%;
+        justify-content: center;
+      }
+      .contact-box .btns .btn {
+        flex: 1 1 calc(50% - 5px);
+        text-align: center;
+      }
+      .contact-box .btns .btn.fill {
+        flex: 1 1 100%;
+        justify-content: center;
+      }
       .card-actions .btn { flex: 1 1 auto; }
     }
 
@@ -456,7 +468,7 @@
       <ul id="navMenu">
         <li><a href="#about">About</a></li>
         <li><a href="#skills">Skills</a></li>
-        <li><a href="#badges">Badges</a></li>
+        <li><a href="#credentials">Certifications</a></li>
         <li><a href="#projects">Projects</a></li>
         <li><a href="#goals">Goals</a></li>
         <li><a href="#contact">Contact</a></li>
@@ -520,13 +532,13 @@
     </div>
   </section>
 
-  <section id="badges" class="reveal">
+  <section id="credentials" class="reveal">
     <div class="wrap">
       <div class="section-label mono">Credentials</div>
-      <h2 style="margin-bottom:20px">Verified Badges</h2>
+      <h2 style="margin-bottom:20px">Certifications & Badges</h2>
       <div class="grid">
         <article class="card">
-          <div class="meta mono">Cisco · Credly</div>
+          <div class="meta mono">Cisco · Badge</div>
           <h3>Introduction to Cybersecurity</h3>
           <p>Verified Cisco Networking Academy achievement covering foundational cybersecurity concepts, online safety, and common network threats.</p>
           <div class="stack mono">
@@ -540,7 +552,7 @@
         </article>
 
         <article class="card">
-          <div class="meta mono">Cisco · Credly</div>
+          <div class="meta mono">Cisco · Badge</div>
           <h3>Ethical Hacker</h3>
           <p>Verified Cisco Networking Academy achievement focused on ethical hacking methodology, reconnaissance, vulnerability assessment, and defensive thinking.</p>
           <div class="stack mono">
@@ -582,7 +594,7 @@
             <span>Waveforms</span>
           </div>
           <div class="card-actions">
-            <a class="btn sm fill" href="https://salihinfosec.github.io/555-timer-explorable/" target="_blank" rel="noopener noreferrer">Open Demo</a>
+            <a class="btn sm fill" href="https://salihinfosec.github.io/555-timer-explorable/" target="_blank" rel="noopener noreferrer">Open</a>
             <a class="btn sm" href="https://github.com/salihinfosec/555-timer-explorable" target="_blank" rel="noopener noreferrer">GitHub Repo</a>
           </div>
         </article>
@@ -597,7 +609,7 @@
             <span>Brute-Force</span>
           </div>
           <div class="card-actions">
-            <a class="btn sm fill" href="https://salihinfosec.github.io/password-entropy-explorable/" target="_blank" rel="noopener noreferrer">Open Demo</a>
+            <a class="btn sm fill" href="https://salihinfosec.github.io/password-entropy-explorable/" target="_blank" rel="noopener noreferrer">Open</a>
             <a class="btn sm" href="https://github.com/salihinfosec/password-entropy-explorable" target="_blank" rel="noopener noreferrer">GitHub Repo</a>
           </div>
         </article>
@@ -612,7 +624,7 @@
             <span>Subnetting</span>
           </div>
           <div class="card-actions">
-            <a class="btn sm fill" href="https://salihinfosec.github.io/subnet-mask-explorable/" target="_blank" rel="noopener noreferrer">Open Demo</a>
+            <a class="btn sm fill" href="https://salihinfosec.github.io/subnet-mask-explorable/" target="_blank" rel="noopener noreferrer">Open</a>
             <a class="btn sm" href="https://github.com/salihinfosec/subnet-mask-explorable" target="_blank" rel="noopener noreferrer">GitHub Repo</a>
           </div>
         </article>
@@ -627,7 +639,7 @@
             <span>Key Stretching</span>
           </div>
           <div class="card-actions">
-            <a class="btn sm fill" href="https://salihinfosec.github.io/hash-salt-lab/" target="_blank" rel="noopener noreferrer">Open Demo</a>
+            <a class="btn sm fill" href="https://salihinfosec.github.io/hash-salt-lab/" target="_blank" rel="noopener noreferrer">Open</a>
             <a class="btn sm" href="https://github.com/salihinfosec/hash-salt-lab" target="_blank" rel="noopener noreferrer">GitHub Repo</a>
           </div>
         </article>
@@ -642,7 +654,7 @@
             <span>Threat Analysis</span>
           </div>
           <div class="card-actions">
-            <a class="btn sm fill" href="https://salihinfosec.github.io/phishing-url-dissector/" target="_blank" rel="noopener noreferrer">Open Demo</a>
+            <a class="btn sm fill" href="https://salihinfosec.github.io/phishing-url-dissector/" target="_blank" rel="noopener noreferrer">Open</a>
             <a class="btn sm" href="https://github.com/salihinfosec/phishing-url-dissector" target="_blank" rel="noopener noreferrer">GitHub Repo</a>
           </div>
         </article>
@@ -779,4 +791,3 @@
   </script>
 </body>
 </html>
-```[cite: 1, 2]
