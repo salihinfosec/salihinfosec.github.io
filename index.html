@@ -13,6 +13,7 @@
   <meta property="og:title" content="Salih Infosec (salih.infosec) | Cybersecurity & Hardware Portfolio">
   <meta property="og:description" content="From building RC planes, drones, and circuits to cybersecurity and security architecture — portfolio of Salih Infosec (salih.infosec).">
   <meta property="og:url" content="https://salihinfosec.github.io/">
+  <meta name="twitter:card" content="summary">
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -45,7 +46,7 @@
       --ease: cubic-bezier(0.22, 1, 0.36, 1);
     }
 
-    * { box-sizing: border-box; margin: 0; padding: 0; }
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
     html {
       scroll-behavior: smooth;
       -webkit-tap-highlight-color: transparent;
@@ -61,12 +62,25 @@
       overflow-x: hidden;
     }
 
+    .skip-link {
+      position: absolute;
+      left: -9999px;
+      top: 0;
+      background: var(--accent);
+      color: #06121e;
+      font-weight: 700;
+      padding: 10px 16px;
+      border-radius: 0 0 8px 0;
+      z-index: 100;
+    }
+    .skip-link:focus { left: 12px; }
+
     a { color: var(--accent); text-decoration: none; transition: color .2s ease; }
     a:hover { color: var(--accent-hover); }
+    :focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
     .mono { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
     .wrap { width: 100%; max-width: 960px; margin: 0 auto; padding: 0 20px; }
 
-    /* Top scroll progress bar */
     .scroll-progress {
       position: fixed;
       top: 0;
@@ -80,7 +94,6 @@
       pointer-events: none;
     }
 
-    /* Navigation */
     nav {
       position: sticky;
       top: 0;
@@ -127,7 +140,6 @@
       font-size: 1.1rem;
     }
 
-    /* Hero */
     header.hero { padding: 92px 0 72px; }
     .badge {
       display: inline-flex;
@@ -198,8 +210,7 @@
       .btn.fill:hover { background: var(--accent-hover); border-color: var(--accent-hover); }
     }
 
-    /* Sections */
-    section { padding: 64px 0; border-top: 1px solid var(--line); }
+    section { padding: 64px 0; border-top: 1px solid var(--line); scroll-margin-top: 72px; }
     .section-head {
       display: flex;
       justify-content: space-between;
@@ -223,19 +234,17 @@
     }
     p { color: var(--soft); }
 
-    /* Smooth lightweight scroll reveal */
     .reveal {
       opacity: 0;
       transform: translateY(14px);
       transition: opacity .45s var(--ease), transform .45s var(--ease);
-      will-change: opacity, transform;
     }
+    .reveal:not(.is-visible) { will-change: opacity, transform; }
     .reveal.is-visible {
       opacity: 1;
       transform: translateY(0);
     }
 
-    /* About Bento */
     .about-bento {
       display: grid;
       grid-template-columns: 1.4fr 1fr;
@@ -261,7 +270,6 @@
     .spec-k { color: var(--muted); font-size: .78rem; }
     .spec-v { color: var(--text); font-weight: 600; text-align: right; }
 
-    /* Skills Pills */
     .pills { display: flex; flex-wrap: wrap; gap: 10px; }
     .pill {
       background: var(--panel);
@@ -273,7 +281,6 @@
       font-weight: 500;
     }
 
-    /* Filter Bar (horizontal scroll on phones) */
     .filters {
       display: flex;
       gap: 8px;
@@ -302,7 +309,6 @@
       border-color: var(--accent-border);
     }
 
-    /* Cards & Grid */
     .grid {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(270px, 1fr));
@@ -358,7 +364,6 @@
       .card:hover { border-color: var(--accent-border); background: var(--panel-hover); transform: translateY(-2px); }
     }
 
-    /* Goals */
     .goals-grid {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
@@ -380,7 +385,6 @@
     .goal-card strong { display: block; color: var(--text); font-size: .98rem; margin-bottom: 4px; }
     .goal-card span.desc { color: var(--muted); font-size: .9rem; }
 
-    /* Contact */
     .contact-box {
       background: var(--panel);
       border: 1px solid var(--line);
@@ -401,7 +405,6 @@
       text-align: center;
     }
 
-    /* Mobile tweaks */
     @media (max-width: 768px) {
       .about-bento { grid-template-columns: 1fr; }
     }
@@ -444,18 +447,9 @@
       .bento-box, .contact-box { padding: 20px; }
 
       .hero .btns .btn { flex: 1 1 calc(50% - 5px); }
-      .contact-box .btns {
-        width: 100%;
-        justify-content: center;
-      }
-      .contact-box .btns .btn {
-        flex: 1 1 calc(50% - 5px);
-        text-align: center;
-      }
-      .contact-box .btns .btn.fill {
-        flex: 1 1 100%;
-        justify-content: center;
-      }
+      .contact-box .btns { width: 100%; justify-content: center; }
+      .contact-box .btns .btn { flex: 1 1 calc(50% - 5px); text-align: center; }
+      .contact-box .btns .btn.fill { flex: 1 1 100%; justify-content: center; }
       .card-actions .btn { flex: 1 1 auto; }
     }
 
@@ -467,13 +461,13 @@
   </style>
 </head>
 <body>
-
+  <a class="skip-link" href="#about">Skip to main content</a>
   <div class="scroll-progress" id="scrollProgress" aria-hidden="true"></div>
 
-  <nav>
+  <nav aria-label="Primary">
     <div class="wrap">
       <a class="logo mono" href="#top">salih<span>.infosec</span></a>
-      <button class="menu-btn" id="menuBtn" aria-label="Toggle navigation" aria-expanded="false">☰</button>
+      <button class="menu-btn" id="menuBtn" aria-label="Toggle navigation" aria-expanded="false" aria-controls="navMenu">☰</button>
       <ul id="navMenu">
         <li><a href="#about">About</a></li>
         <li><a href="#skills">Skills</a></li>
@@ -499,236 +493,238 @@
     </div>
   </header>
 
-  <section id="about" class="reveal">
-    <div class="wrap">
-      <div class="section-label mono">Background</div>
-      <h2 style="margin-bottom:20px">About</h2>
-      <div class="about-bento">
-        <div class="bento-box">
-          <p>I'm Salih—a hands-on builder working toward becoming a <strong>security architect</strong>. I started out constructing RC planes and drones from scratch, repairing circuits, and prototyping with Arduino and Raspberry Pi. Taking hardware apart and understanding how physical and digital systems behave in the real world shaped how I think about architecture, failure modes, and security.</p>
-          <p style="margin-top:14px">While my early curiosity explored aviation, drones, and electronics engineering, I'm now channeling that systems mindset into cybersecurity and ethical hacking. You can find my work as <strong>Salih Infosec</strong> (<strong>salih.infosec</strong>) on Instagram, my repositories on <strong>GitHub</strong>, and my builds on <strong>Tech Warden</strong>.</p>
-        </div>
-        <div class="bento-box">
-          <div class="section-label mono" style="margin-bottom:14px">Snapshot</div>
-          <ul class="spec-list">
-            <li><span class="spec-k mono">Handle</span><span class="spec-v mono">salih.infosec</span></li>
-            <li><span class="spec-k mono">Target Role</span><span class="spec-v">Security Architect</span></li>
-            <li><span class="spec-k mono">Core Stack</span><span class="spec-v">Linux, Web & Circuits</span></li>
-            <li><span class="spec-k mono">Channel</span><span class="spec-v">Tech Warden</span></li>
-          </ul>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <section id="skills" class="reveal">
-    <div class="wrap">
-      <div class="section-label mono">Capabilities</div>
-      <h2 style="margin-bottom:20px">Skills & Interests</h2>
-      <div class="pills">
-        <span class="pill">Cybersecurity</span>
-        <span class="pill">Ethical Hacking</span>
-        <span class="pill">Security Architecture</span>
-        <span class="pill">Linux</span>
-        <span class="pill">Kali Linux</span>
-        <span class="pill">Raspberry Pi</span>
-        <span class="pill">Arduino</span>
-        <span class="pill">ESP32 / ESP8266</span>
-        <span class="pill">Drones & RC Planes</span>
-        <span class="pill">Electronics Hardware</span>
-        <span class="pill">Circuit Repair</span>
-      </div>
-    </div>
-  </section>
-
-  <section id="credentials" class="reveal">
-    <div class="wrap">
-      <div class="section-label mono">Credentials</div>
-      <h2 style="margin-bottom:20px">Certifications & Badges</h2>
-      <div class="grid">
-        <article class="card">
-          <div class="meta mono">Cisco Networking Academy · Completed 04 Dec 2026</div>
-          <h3>Introduction to Cybersecurity</h3>
-          <p>Certificate and verified badge awarded to Mohammed Salih through the Cisco Networking Academy program.</p>
-          <div class="cert-id mono">Cert ID: 484b2f55-760e-4548-b7af-bb2b4e487821</div>
-          <div class="stack mono">
-            <span>Cisco</span>
-            <span>Certificate</span>
-            <span>Credly Badge</span>
+  <main>
+    <section id="about" class="reveal">
+      <div class="wrap">
+        <div class="section-label mono">Background</div>
+        <h2 style="margin-bottom:20px">About</h2>
+        <div class="about-bento">
+          <div class="bento-box">
+            <p>I'm Salih—a hands-on builder working toward becoming a <strong>security architect</strong>. I started out constructing RC planes and drones from scratch, repairing circuits, and prototyping with Arduino and Raspberry Pi. Taking hardware apart and understanding how physical and digital systems behave in the real world shaped how I think about architecture, failure modes, and security.</p>
+            <p style="margin-top:14px">While my early curiosity explored aviation, drones, and electronics engineering, I'm now channeling that systems mindset into cybersecurity and ethical hacking. You can find my work as <strong>Salih Infosec</strong> (<strong>salih.infosec</strong>) on Instagram, my repositories on <strong>GitHub</strong>, and my builds on <strong>Tech Warden</strong>.</p>
           </div>
-          <div class="card-actions">
-            <a class="btn sm fill" href="https://www.credly.com/badges/ff29e9b8-b206-4a3c-b140-1a206e15bec1/linked_in?t=tpj1z5" target="_blank" rel="noopener noreferrer">Verify Badge</a>
+          <div class="bento-box">
+            <div class="section-label mono" style="margin-bottom:14px">Snapshot</div>
+            <ul class="spec-list">
+              <li><span class="spec-k mono">Handle</span><span class="spec-v mono">salih.infosec</span></li>
+              <li><span class="spec-k mono">Target Role</span><span class="spec-v">Security Architect</span></li>
+              <li><span class="spec-k mono">Core Stack</span><span class="spec-v">Linux, Web & Circuits</span></li>
+              <li><span class="spec-k mono">Channel</span><span class="spec-v">Tech Warden</span></li>
+            </ul>
           </div>
-        </article>
-
-        <article class="card">
-          <div class="meta mono">Cisco Networking Academy · Completed 04 Dec 2026</div>
-          <h3>Ethical Hacker</h3>
-          <p>Certificate and verified badge awarded to Mohammed Salih through the Cisco Networking Academy program.</p>
-          <div class="cert-id mono">Cert ID: 31886b6d-b79e-445b-8b82-4856ab38a2f6</div>
-          <div class="stack mono">
-            <span>Cisco</span>
-            <span>Certificate</span>
-            <span>Credly Badge</span>
-          </div>
-          <div class="card-actions">
-            <a class="btn sm fill" href="https://www.credly.com/badges/8d86f639-ec7e-4a3f-a43e-ed34abc28f3a/linked_in?t=tpj1np" target="_blank" rel="noopener noreferrer">Verify Badge</a>
-          </div>
-        </article>
-      </div>
-    </div>
-  </section>
-
-  <section id="projects" class="reveal">
-    <div class="wrap">
-      <div class="section-head">
-        <div>
-          <div class="section-label mono">GitHub & Builds</div>
-          <h2>Projects</h2>
-        </div>
-        <div class="filters" role="group" aria-label="Filter projects by category">
-          <button class="filter-btn active" data-filter="all">All</button>
-          <button class="filter-btn" data-filter="security">Security</button>
-          <button class="filter-btn" data-filter="electronics">Electronics</button>
-          <button class="filter-btn" data-filter="media">Channel</button>
         </div>
       </div>
+    </section>
 
-      <div class="grid" id="projectsGrid">
-        <article class="card" data-category="electronics">
-          <div class="meta mono">Electronics · HTML</div>
-          <h3>555-timer-explorable</h3>
-          <p>Interactive 555 Timer & RC circuit explorable—play with R1, R2, C, and Vcc sliders, duty cycle, and live oscilloscope waveforms.</p>
-          <div class="stack mono">
-            <span>555 Timer</span>
-            <span>RC Circuits</span>
-            <span>Waveforms</span>
-          </div>
-          <div class="card-actions">
-            <a class="btn sm fill" href="https://salihinfosec.github.io/555-timer-explorable/" target="_blank" rel="noopener noreferrer">Open</a>
-            <a class="btn sm" href="https://github.com/salihinfosec/555-timer-explorable" target="_blank" rel="noopener noreferrer">GitHub Repo</a>
-          </div>
-        </article>
-
-        <article class="card" data-category="security">
-          <div class="meta mono">Security · HTML</div>
-          <h3>password-entropy-explorable</h3>
-          <p>Interactive explorable visualizing password length vs. character set complexity, entropy bits, and brute-force crack times.</p>
-          <div class="stack mono">
-            <span>Auth Security</span>
-            <span>Entropy</span>
-            <span>Brute-Force</span>
-          </div>
-          <div class="card-actions">
-            <a class="btn sm fill" href="https://salihinfosec.github.io/password-entropy-explorable/" target="_blank" rel="noopener noreferrer">Open</a>
-            <a class="btn sm" href="https://github.com/salihinfosec/password-entropy-explorable" target="_blank" rel="noopener noreferrer">GitHub Repo</a>
-          </div>
-        </article>
-
-        <article class="card" data-category="security">
-          <div class="meta mono">Networking · HTML</div>
-          <h3>subnet-mask-explorable</h3>
-          <p>Interactive explorable visualizing IPv4 CIDR prefixes, subnet masks, usable hosts, and network boundaries.</p>
-          <div class="stack mono">
-            <span>IPv4</span>
-            <span>CIDR</span>
-            <span>Subnetting</span>
-          </div>
-          <div class="card-actions">
-            <a class="btn sm fill" href="https://salihinfosec.github.io/subnet-mask-explorable/" target="_blank" rel="noopener noreferrer">Open</a>
-            <a class="btn sm" href="https://github.com/salihinfosec/subnet-mask-explorable" target="_blank" rel="noopener noreferrer">GitHub Repo</a>
-          </div>
-        </article>
-
-        <article class="card" data-category="security">
-          <div class="meta mono">Cryptography · HTML</div>
-          <h3>hash-salt-lab</h3>
-          <p>An interactive, single-page cybersecurity explorable that demonstrates cryptographic hashing, rainbow table vulnerabilities, per-user salting, and key-stretching defenses in real time.</p>
-          <div class="stack mono">
-            <span>Hashing</span>
-            <span>Salting</span>
-            <span>Key Stretching</span>
-          </div>
-          <div class="card-actions">
-            <a class="btn sm fill" href="https://salihinfosec.github.io/hash-salt-lab/" target="_blank" rel="noopener noreferrer">Open</a>
-            <a class="btn sm" href="https://github.com/salihinfosec/hash-salt-lab" target="_blank" rel="noopener noreferrer">GitHub Repo</a>
-          </div>
-        </article>
-
-        <article class="card" data-category="security">
-          <div class="meta mono">Web Security · HTML</div>
-          <h3>phishing-url-dissector</h3>
-          <p>An interactive cybersecurity explorable that breaks down URLs into their real anatomy (scheme, subdomain, registered domain, path, and query parameters) and highlights phishing tricks.</p>
-          <div class="stack mono">
-            <span>URL Anatomy</span>
-            <span>Phishing</span>
-            <span>Threat Analysis</span>
-          </div>
-          <div class="card-actions">
-            <a class="btn sm fill" href="https://salihinfosec.github.io/phishing-url-dissector/" target="_blank" rel="noopener noreferrer">Open</a>
-            <a class="btn sm" href="https://github.com/salihinfosec/phishing-url-dissector" target="_blank" rel="noopener noreferrer">GitHub Repo</a>
-          </div>
-        </article>
-
-        <article class="card" data-category="media">
-          <div class="meta mono">Media</div>
-          <h3>Tech Warden</h3>
-          <p>My YouTube channel documenting tech, electronics, and security projects with a clean, engineering-focused approach.</p>
-          <div class="stack mono">
-            <span>YouTube</span>
-            <span>Electronics</span>
-            <span>Security</span>
-          </div>
-          <div class="card-actions">
-            <a class="btn sm fill" href="https://www.youtube.com/@Techwardenofficial" target="_blank" rel="noopener noreferrer">Watch on YouTube</a>
-            <a class="btn sm" href="https://github.com/salihinfosec" target="_blank" rel="noopener noreferrer">GitHub Profile</a>
-          </div>
-        </article>
-      </div>
-    </div>
-  </section>
-
-  <section id="goals" class="reveal">
-    <div class="wrap">
-      <div class="section-label mono">Roadmap</div>
-      <h2 style="margin-bottom:20px">Goals</h2>
-      <div class="goals-grid">
-        <div class="goal-card">
-          <span class="goal-num mono">01</span>
-          <strong>Become a security architect</strong>
-          <span class="desc">Designing resilient systems from the ground up.</span>
-        </div>
-        <div class="goal-card">
-          <span class="goal-num mono">02</span>
-          <strong>Combine hardware intuition with cybersecurity</strong>
-          <span class="desc">Understanding systems from circuits to networks.</span>
-        </div>
-        <div class="goal-card">
-          <span class="goal-num mono">03</span>
-          <strong>Build and document real projects</strong>
-          <span class="desc">Sharing progress through Salih Infosec and Tech Warden.</span>
+    <section id="skills" class="reveal">
+      <div class="wrap">
+        <div class="section-label mono">Capabilities</div>
+        <h2 style="margin-bottom:20px">Skills & Interests</h2>
+        <div class="pills">
+          <span class="pill">Cybersecurity</span>
+          <span class="pill">Ethical Hacking</span>
+          <span class="pill">Security Architecture</span>
+          <span class="pill">Linux</span>
+          <span class="pill">Kali Linux</span>
+          <span class="pill">Raspberry Pi</span>
+          <span class="pill">Arduino</span>
+          <span class="pill">ESP32 / ESP8266</span>
+          <span class="pill">Drones & RC Planes</span>
+          <span class="pill">Electronics Hardware</span>
+          <span class="pill">Circuit Repair</span>
         </div>
       </div>
-    </div>
-  </section>
+    </section>
 
-  <section id="contact" class="reveal">
-    <div class="wrap">
-      <div class="section-label mono">Connect</div>
-      <h2 style="margin-bottom:20px">Contact</h2>
-      <div class="contact-box">
-        <div>
-          <h3 style="font-size:1.12rem;margin-bottom:4px">Let's build or talk security</h3>
-          <p style="color:var(--muted);font-size:.92rem">Interested in collaborating, discussing cybersecurity, or talking hardware builds? Reach out below:</p>
-        </div>
-        <div class="btns">
-          <a class="btn" href="https://instagram.com/salih.infosec" target="_blank" rel="me noopener noreferrer">Instagram</a>
-          <a class="btn" href="https://github.com/salihinfosec" target="_blank" rel="me noopener noreferrer">GitHub</a>
-          <a class="btn fill" href="mailto:salih.infosec@gmail.com">Email</a>
+    <section id="credentials" class="reveal">
+      <div class="wrap">
+        <div class="section-label mono">Credentials</div>
+        <h2 style="margin-bottom:20px">Certifications & Badges</h2>
+        <div class="grid">
+          <article class="card">
+            <div class="meta mono">Cisco Networking Academy · Completed 04 Dec 2026</div>
+            <h3>Introduction to Cybersecurity</h3>
+            <p>Certificate and verified badge awarded to Mohammed Salih through the Cisco Networking Academy program.</p>
+            <div class="cert-id mono">Cert ID: 484b2f55-760e-4548-b7af-bb2b4e487821</div>
+            <div class="stack mono">
+              <span>Cisco</span>
+              <span>Certificate</span>
+              <span>Credly Badge</span>
+            </div>
+            <div class="card-actions">
+              <a class="btn sm fill" href="https://www.credly.com/badges/ff29e9b8-b206-4a3c-b140-1a206e15bec1/linked_in?t=tpj1z5" target="_blank" rel="noopener noreferrer">Verify Badge</a>
+            </div>
+          </article>
+
+          <article class="card">
+            <div class="meta mono">Cisco Networking Academy · Completed 04 Dec 2026</div>
+            <h3>Ethical Hacker</h3>
+            <p>Certificate and verified badge awarded to Mohammed Salih through the Cisco Networking Academy program.</p>
+            <div class="cert-id mono">Cert ID: 31886b6d-b79e-445b-8b82-4856ab38a2f6</div>
+            <div class="stack mono">
+              <span>Cisco</span>
+              <span>Certificate</span>
+              <span>Credly Badge</span>
+            </div>
+            <div class="card-actions">
+              <a class="btn sm fill" href="https://www.credly.com/badges/8d86f639-ec7e-4a3f-a43e-ed34abc28f3a/linked_in?t=tpj1np" target="_blank" rel="noopener noreferrer">Verify Badge</a>
+            </div>
+          </article>
         </div>
       </div>
-    </div>
-  </section>
+    </section>
+
+    <section id="projects" class="reveal">
+      <div class="wrap">
+        <div class="section-head">
+          <div>
+            <div class="section-label mono">GitHub & Builds</div>
+            <h2>Projects</h2>
+          </div>
+          <div class="filters" role="group" aria-label="Filter projects by category">
+            <button class="filter-btn active" type="button" data-filter="all" aria-pressed="true">All</button>
+            <button class="filter-btn" type="button" data-filter="security" aria-pressed="false">Security</button>
+            <button class="filter-btn" type="button" data-filter="electronics" aria-pressed="false">Electronics</button>
+            <button class="filter-btn" type="button" data-filter="media" aria-pressed="false">Channel</button>
+          </div>
+        </div>
+
+        <div class="grid" id="projectsGrid">
+          <article class="card" data-category="electronics">
+            <div class="meta mono">Electronics · HTML</div>
+            <h3>555-timer-explorable</h3>
+            <p>Interactive 555 Timer & RC circuit explorable—play with R1, R2, C, and Vcc sliders, duty cycle, and live oscilloscope waveforms.</p>
+            <div class="stack mono">
+              <span>555 Timer</span>
+              <span>RC Circuits</span>
+              <span>Waveforms</span>
+            </div>
+            <div class="card-actions">
+              <a class="btn sm fill" href="https://salihinfosec.github.io/555-timer-explorable/" target="_blank" rel="noopener noreferrer">Open</a>
+              <a class="btn sm" href="https://github.com/salihinfosec/555-timer-explorable" target="_blank" rel="noopener noreferrer">GitHub Repo</a>
+            </div>
+          </article>
+
+          <article class="card" data-category="security">
+            <div class="meta mono">Security · HTML</div>
+            <h3>password-entropy-explorable</h3>
+            <p>Interactive explorable visualizing password length vs. character set complexity, entropy bits, and brute-force crack times.</p>
+            <div class="stack mono">
+              <span>Auth Security</span>
+              <span>Entropy</span>
+              <span>Brute-Force</span>
+            </div>
+            <div class="card-actions">
+              <a class="btn sm fill" href="https://salihinfosec.github.io/password-entropy-explorable/" target="_blank" rel="noopener noreferrer">Open</a>
+              <a class="btn sm" href="https://github.com/salihinfosec/password-entropy-explorable" target="_blank" rel="noopener noreferrer">GitHub Repo</a>
+            </div>
+          </article>
+
+          <article class="card" data-category="security">
+            <div class="meta mono">Networking · HTML</div>
+            <h3>subnet-mask-explorable</h3>
+            <p>Interactive explorable visualizing IPv4 CIDR prefixes, subnet masks, usable hosts, and network boundaries.</p>
+            <div class="stack mono">
+              <span>IPv4</span>
+              <span>CIDR</span>
+              <span>Subnetting</span>
+            </div>
+            <div class="card-actions">
+              <a class="btn sm fill" href="https://salihinfosec.github.io/subnet-mask-explorable/" target="_blank" rel="noopener noreferrer">Open</a>
+              <a class="btn sm" href="https://github.com/salihinfosec/subnet-mask-explorable" target="_blank" rel="noopener noreferrer">GitHub Repo</a>
+            </div>
+          </article>
+
+          <article class="card" data-category="security">
+            <div class="meta mono">Cryptography · HTML</div>
+            <h3>hash-salt-lab</h3>
+            <p>An interactive, single-page cybersecurity explorable that demonstrates cryptographic hashing, rainbow table vulnerabilities, per-user salting, and key-stretching defenses in real time.</p>
+            <div class="stack mono">
+              <span>Hashing</span>
+              <span>Salting</span>
+              <span>Key Stretching</span>
+            </div>
+            <div class="card-actions">
+              <a class="btn sm fill" href="https://salihinfosec.github.io/hash-salt-lab/" target="_blank" rel="noopener noreferrer">Open</a>
+              <a class="btn sm" href="https://github.com/salihinfosec/hash-salt-lab" target="_blank" rel="noopener noreferrer">GitHub Repo</a>
+            </div>
+          </article>
+
+          <article class="card" data-category="security">
+            <div class="meta mono">Web Security · HTML</div>
+            <h3>phishing-url-dissector</h3>
+            <p>An interactive cybersecurity explorable that breaks down URLs into their real anatomy (scheme, subdomain, registered domain, path, and query parameters) and highlights phishing tricks.</p>
+            <div class="stack mono">
+              <span>URL Anatomy</span>
+              <span>Phishing</span>
+              <span>Threat Analysis</span>
+            </div>
+            <div class="card-actions">
+              <a class="btn sm fill" href="https://salihinfosec.github.io/phishing-url-dissector/" target="_blank" rel="noopener noreferrer">Open</a>
+              <a class="btn sm" href="https://github.com/salihinfosec/phishing-url-dissector" target="_blank" rel="noopener noreferrer">GitHub Repo</a>
+            </div>
+          </article>
+
+          <article class="card" data-category="media">
+            <div class="meta mono">Media</div>
+            <h3>Tech Warden</h3>
+            <p>My YouTube channel documenting tech, electronics, and security projects with a clean, engineering-focused approach.</p>
+            <div class="stack mono">
+              <span>YouTube</span>
+              <span>Electronics</span>
+              <span>Security</span>
+            </div>
+            <div class="card-actions">
+              <a class="btn sm fill" href="https://www.youtube.com/@Techwardenofficial" target="_blank" rel="noopener noreferrer">Watch on YouTube</a>
+              <a class="btn sm" href="https://github.com/salihinfosec" target="_blank" rel="noopener noreferrer">GitHub Profile</a>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="goals" class="reveal">
+      <div class="wrap">
+        <div class="section-label mono">Roadmap</div>
+        <h2 style="margin-bottom:20px">Goals</h2>
+        <div class="goals-grid">
+          <div class="goal-card">
+            <span class="goal-num mono">01</span>
+            <strong>Become a security architect</strong>
+            <span class="desc">Designing resilient systems from the ground up.</span>
+          </div>
+          <div class="goal-card">
+            <span class="goal-num mono">02</span>
+            <strong>Combine hardware intuition with cybersecurity</strong>
+            <span class="desc">Understanding systems from circuits to networks.</span>
+          </div>
+          <div class="goal-card">
+            <span class="goal-num mono">03</span>
+            <strong>Build and document real projects</strong>
+            <span class="desc">Sharing progress through Salih Infosec and Tech Warden.</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="contact" class="reveal">
+      <div class="wrap">
+        <div class="section-label mono">Connect</div>
+        <h2 style="margin-bottom:20px">Contact</h2>
+        <div class="contact-box">
+          <div>
+            <h3 style="font-size:1.12rem;margin-bottom:4px">Let's build or talk security</h3>
+            <p style="color:var(--muted);font-size:.92rem">Interested in collaborating, discussing cybersecurity, or talking hardware builds? Reach out below:</p>
+          </div>
+          <div class="btns">
+            <a class="btn" href="https://instagram.com/salih.infosec" target="_blank" rel="me noopener noreferrer">Instagram</a>
+            <a class="btn" href="https://github.com/salihinfosec" target="_blank" rel="me noopener noreferrer">GitHub</a>
+            <a class="btn fill" href="mailto:salih.infosec@gmail.com">Email</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
 
   <footer>
     <div class="wrap">© 2026 Salih Infosec (salih.infosec). All rights reserved.</div>
@@ -737,25 +733,29 @@
   <script>
     const menuBtn = document.getElementById("menuBtn");
     const navMenu = document.getElementById("navMenu");
-    menuBtn.addEventListener("click", () => {
-      const open = navMenu.classList.toggle("open");
+    const setMenuOpen = (open) => {
+      navMenu.classList.toggle("open", open);
       menuBtn.setAttribute("aria-expanded", String(open));
       menuBtn.textContent = open ? "✕" : "☰";
+    };
+    menuBtn.addEventListener("click", () => setMenuOpen(!navMenu.classList.contains("open")));
+    navMenu.querySelectorAll("a").forEach((a) => a.addEventListener("click", () => setMenuOpen(false)));
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape" && navMenu.classList.contains("open")) {
+        setMenuOpen(false);
+        menuBtn.focus();
+      }
     });
-    navMenu.querySelectorAll("a").forEach((a) =>
-      a.addEventListener("click", () => {
-        navMenu.classList.remove("open");
-        menuBtn.setAttribute("aria-expanded", "false");
-        menuBtn.textContent = "☰";
-      })
-    );
 
     const filterButtons = document.querySelectorAll(".filter-btn");
     const projectCards = document.querySelectorAll("#projectsGrid .card");
     filterButtons.forEach((btn) => {
       btn.addEventListener("click", () => {
-        filterButtons.forEach((b) => b.classList.remove("active"));
-        btn.classList.add("active");
+        filterButtons.forEach((b) => {
+          const isSelected = b === btn;
+          b.classList.toggle("active", isSelected);
+          b.setAttribute("aria-pressed", String(isSelected));
+        });
         const filter = btn.dataset.filter;
         projectCards.forEach((card) => {
           card.classList.toggle("hidden", filter !== "all" && card.dataset.category !== filter);
@@ -777,7 +777,7 @@
     document.querySelectorAll(".reveal").forEach((sec) => revealObserver.observe(sec));
 
     const progressBar = document.getElementById("scrollProgress");
-    const sections = document.querySelectorAll("section[id]");
+    const sections = document.querySelectorAll("main section[id]");
     const navLinks = document.querySelectorAll("nav ul a");
     let ticking = false;
 
@@ -790,9 +790,13 @@
         progressBar.style.transform = `scaleX(${pct})`;
 
         let currentId = "";
-        sections.forEach((sec) => {
-          if (window.scrollY >= sec.offsetTop - 120) currentId = sec.id;
-        });
+        if (docHeight > 0 && window.scrollY >= docHeight - 24) {
+          currentId = "contact";
+        } else {
+          sections.forEach((sec) => {
+            if (window.scrollY >= sec.offsetTop - 120) currentId = sec.id;
+          });
+        }
         navLinks.forEach((link) => {
           link.classList.toggle("active", link.getAttribute("href") === `#${currentId}`);
         });
