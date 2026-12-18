@@ -42,7 +42,6 @@
       --accent-border: rgba(56, 189, 248, 0.35);
       --accent-hover: #7dd3fc;
       --radius: 14px;
-      --ease: cubic-bezier(0.22, 1, 0.36, 1);
     }
 
     * { box-sizing: border-box; margin: 0; padding: 0; }
@@ -58,30 +57,19 @@
       overflow-x: hidden;
     }
 
-    a { color: var(--accent); text-decoration: none; transition: color .2s ease; }
+    a { color: var(--accent); text-decoration: none; }
     a:hover { color: var(--accent-hover); }
     .mono { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
-    .wrap { width: 100%; max-width: 1040px; margin: 0 auto; padding: 0 20px; position: relative; z-index: 2; }
-
-    /* Dot-field canvas */
-    canvas.dots {
-      position: fixed;
-      inset: 0;
-      width: 100%;
-      height: 100%;
-      pointer-events: none;
-      z-index: 0;
-      opacity: .55;
-    }
+    .wrap { width: 100%; max-width: 1040px; margin: 0 auto; padding: 0 20px; }
 
     /* Header */
     header.site-header {
       position: sticky;
       top: 0;
       z-index: 40;
-      background: rgba(9, 13, 22, 0.86);
-      backdrop-filter: blur(14px);
-      -webkit-backdrop-filter: blur(14px);
+      background: rgba(9, 13, 22, 0.92);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
       border-bottom: 1px solid var(--line);
     }
     .nav-shell {
@@ -97,23 +85,19 @@
     .desktop-nav a { color: var(--muted); }
     .desktop-nav a:hover, .desktop-nav a.active { color: var(--text); }
 
-    .nav-actions { display: flex; align-items: center; gap: 8px; }
-    .motion-toggle, .menu-btn {
-      display: inline-flex;
+    .menu-btn {
+      display: none;
       align-items: center;
       justify-content: center;
-      gap: 6px;
-      min-height: 36px;
-      padding: 0 11px;
+      width: 40px;
+      height: 40px;
       border-radius: 8px;
       border: 1px solid var(--line);
       background: var(--panel);
       color: var(--text);
-      font-size: .8rem;
-      font-weight: 600;
+      font-size: 1.05rem;
       cursor: pointer;
     }
-    .menu-btn { display: none; width: 40px; padding: 0; font-size: 1.05rem; }
 
     .mobile-nav {
       display: none;
@@ -129,16 +113,10 @@
       border-bottom: 1px solid var(--line);
       font-size: .95rem;
     }
-    .mobile-nav a:last-of-type { border-bottom: 0; }
-    .mobile-nav .motion-toggle { margin-top: 10px; justify-content: center; }
+    .mobile-nav a:last-child { border-bottom: 0; }
 
     /* Hero */
-    section.hero {
-      position: relative;
-      z-index: 2;
-      padding: 56px 0 40px;
-      overflow: hidden;
-    }
+    section.hero { padding: 56px 0 44px; }
     .stretch-name {
       display: flex;
       justify-content: space-between;
@@ -151,90 +129,49 @@
       margin-bottom: 22px;
       gap: 2px;
     }
-    .stretch-name span {
-      display: inline-block;
-      transform: scaleY(1.18);
-    }
+    .stretch-name span { display: inline-block; transform: scaleY(1.18); }
+
     .hero-stage {
-      position: relative;
-      min-height: 360px;
       display: grid;
-      grid-template-columns: minmax(0, 1.15fr) minmax(260px, .85fr);
+      grid-template-columns: minmax(0, 1.25fr) minmax(260px, .75fr);
       gap: 28px;
       align-items: center;
-      background: linear-gradient(180deg, rgba(17, 24, 39, 0.72), rgba(17, 24, 39, 0.36));
+      background: linear-gradient(180deg, rgba(17, 24, 39, 0.78), rgba(17, 24, 39, 0.42));
       border: 1px solid var(--line);
       border-radius: 22px;
       padding: clamp(24px, 4.5vw, 42px);
     }
 
-    /* Compact, compatible orbit links for both desktop & mobile */
-    .orbit-ring {
-      --orbit-size: 320px;
-      --radius: 116px;
-      position: relative;
-      width: var(--orbit-size);
-      height: var(--orbit-size);
-      margin: 0 auto;
-      border-radius: 50%;
-      border: 1px dashed rgba(56, 189, 248, 0.28);
+    .quick-links {
+      background: rgba(9, 13, 22, 0.65);
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      padding: 20px;
       display: grid;
-      place-items: center;
-      flex-shrink: 0;
+      gap: 10px;
     }
-    .orbit-center {
-      width: 98px;
-      height: 98px;
-      border-radius: 50%;
-      background: radial-gradient(circle at 30% 30%, #1d3557, #0b1324);
-      border: 1px solid var(--accent-border);
-      display: grid;
-      place-items: center;
-      text-align: center;
-      font-weight: 800;
-      font-size: .8rem;
-      line-height: 1.2;
+    .quick-links-title {
+      font-size: .74rem;
+      text-transform: uppercase;
+      letter-spacing: .1em;
       color: var(--accent);
-      box-shadow: 0 0 32px rgba(56, 189, 248, 0.16);
-      z-index: 2;
+      font-weight: 700;
+      margin-bottom: 2px;
     }
-    .orbit-track {
-      position: absolute;
-      inset: 0;
-      border-radius: 50%;
-      animation: orbitSpin 30s linear infinite;
-      will-change: transform;
-    }
-    .orbit-ring:hover .orbit-track,
-    .orbit-ring:focus-within .orbit-track {
-      animation-play-state: paused;
-    }
-    body.motion-paused .orbit-track { animation-play-state: paused; }
-    .orbit-node {
-      --angle: calc(var(--i) * (360deg / var(--n)));
-      position: absolute;
-      top: 50%;
-      left: 50%;
-      transform: translate(-50%, -50%) rotate(var(--angle)) translateY(calc(var(--radius) * -1)) rotate(calc(var(--angle) * -1));
-      background: rgba(9, 13, 22, 0.94);
+    .quick-link {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 10px 14px;
+      border-radius: 10px;
+      background: var(--panel);
       border: 1px solid var(--line);
       color: var(--text);
-      padding: 5px 10px;
-      border-radius: 999px;
-      font-size: .7rem;
+      font-size: .88rem;
       font-weight: 600;
-      white-space: nowrap;
-      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.35);
-      transition: border-color .2s ease, color .2s ease, background .2s ease;
     }
-    .orbit-node:hover,
-    .orbit-node:focus-visible {
-      border-color: var(--accent);
-      color: var(--accent);
-      background: var(--panel-hover);
-      outline: none;
-    }
-    @keyframes orbitSpin { to { transform: rotate(360deg); } }
+    .quick-link span { color: var(--accent); font-size: .8rem; }
+    .quick-link:hover { border-color: var(--accent-border); background: var(--panel-hover); color: var(--text); }
 
     .badge {
       display: inline-flex;
@@ -267,33 +204,31 @@
       font-weight: 600;
       font-size: .88rem;
       cursor: pointer;
-      transition: transform .18s var(--ease), border-color .2s ease, background .2s ease;
     }
-    .btn:active { transform: scale(0.97); }
     .btn.fill { background: var(--accent); border-color: var(--accent); color: #06121e; }
     .btn.sm { min-height: 36px; padding: 6px 13px; font-size: .8rem; }
     @media (hover: hover) {
-      .btn:hover { background: var(--panel-hover); border-color: var(--accent); transform: translateY(-1px); }
+      .btn:hover { background: var(--panel-hover); border-color: var(--accent); }
       .btn.fill:hover { background: var(--accent-hover); border-color: var(--accent-hover); }
     }
 
-    /* Marquee strips */
+    /* Static strip bar */
     .strips {
-      position: relative;
-      z-index: 2;
-      overflow: hidden;
+      overflow-x: auto;
+      scrollbar-width: none;
       border-top: 1px solid var(--line);
       border-bottom: 1px solid var(--line);
       background: rgba(17, 24, 39, 0.55);
-      padding: 14px 0;
+      padding: 13px 20px;
     }
+    .strips::-webkit-scrollbar { display: none; }
     .strip-track {
       display: flex;
-      gap: 14px;
+      justify-content: center;
+      gap: 10px;
       width: max-content;
-      animation: stripScroll 26s linear infinite;
+      min-width: 100%;
     }
-    body.motion-paused .strip-track { animation-play-state: paused; }
     .strip-pill {
       display: inline-flex;
       align-items: center;
@@ -305,9 +240,9 @@
       color: var(--soft);
       font-size: .82rem;
       font-weight: 600;
+      white-space: nowrap;
     }
     .strip-pill b { color: var(--accent); }
-    @keyframes stripScroll { to { transform: translateX(-50%); } }
 
     /* Sections */
     section.block { padding: 64px 0; border-top: 1px solid var(--line); }
@@ -316,12 +251,9 @@
     h2 { font-size: clamp(1.5rem, 4vw, 1.8rem); font-weight: 750; letter-spacing: -.025em; }
     p { color: var(--soft); }
 
-    .reveal { opacity: 0; transform: translateY(14px); transition: opacity .45s var(--ease), transform .45s var(--ease); }
-    .reveal.is-visible { opacity: 1; transform: translateY(0); }
-
     .about-bento { display: grid; grid-template-columns: 1.4fr 1fr; gap: 16px; }
     .bento-box, .card, .goal-card, .contact-box {
-      background: rgba(17, 24, 39, 0.9);
+      background: rgba(17, 24, 39, 0.92);
       border: 1px solid var(--line);
       border-radius: var(--radius);
     }
@@ -352,9 +284,9 @@
     .filter-btn.active { background: var(--accent-soft); color: var(--accent); border-color: var(--accent-border); }
 
     .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(270px, 1fr)); gap: 16px; }
-    .card { padding: 22px; display: flex; flex-direction: column; gap: 10px; transition: border-color .2s ease, transform .2s var(--ease); }
+    .card { padding: 22px; display: flex; flex-direction: column; gap: 10px; }
     .card.hidden { display: none; }
-    @media (hover: hover) { .card:hover { border-color: var(--accent-border); transform: translateY(-2px); } }
+    @media (hover: hover) { .card:hover { border-color: var(--accent-border); background: var(--panel-hover); } }
     .meta { font-size: .73rem; color: var(--accent); font-weight: 700; text-transform: uppercase; letter-spacing: .06em; }
     .card h3 { font-size: 1.06rem; }
     .card p { color: var(--muted); font-size: .92rem; flex: 1; }
@@ -374,18 +306,13 @@
     footer { padding: 34px 0; border-top: 1px solid var(--line); color: var(--muted); font-size: .84rem; text-align: center; }
 
     @media (max-width: 900px) {
-      .hero-stage { grid-template-columns: 1fr; text-align: center; }
-      .tag { margin-inline: auto; }
-      .btns { justify-content: center; }
+      .hero-stage { grid-template-columns: 1fr; }
       .about-bento { grid-template-columns: 1fr; }
     }
     @media (max-width: 640px) {
-      .desktop-nav, .nav-actions .motion-toggle { display: none; }
+      .desktop-nav { display: none; }
       .menu-btn { display: inline-flex; }
       .stretch-name { font-size: clamp(1.1rem, 4.7vw, 1.85rem); }
-      .orbit-ring { --orbit-size: 264px; --radius: 96px; }
-      .orbit-center { width: 82px; height: 82px; font-size: .72rem; }
-      .orbit-node { font-size: .66rem; padding: 4px 8px; }
       section.hero { padding: 36px 0 30px; }
       section.block { padding: 48px 0; }
       .contact-box .btns { width: 100%; justify-content: center; }
@@ -393,15 +320,9 @@
       .contact-box .btns .btn.fill { flex: 1 1 100%; }
       .card-actions .btn { flex: 1 1 auto; }
     }
-    @media (prefers-reduced-motion: reduce) {
-      .orbit-track, .strip-track { animation: none; }
-      .reveal { opacity: 1; transform: none; transition: none; }
-    }
   </style>
 </head>
 <body id="top">
-  <canvas class="dots" id="dotsCanvas" aria-hidden="true"></canvas>
-
   <header class="site-header">
     <div class="wrap nav-shell">
       <a class="logo mono" href="#top">salih<span>.infosec</span></a>
@@ -413,10 +334,7 @@
         <a href="#goals">Goals</a>
         <a href="#contact">Contact</a>
       </nav>
-      <div class="nav-actions">
-        <button type="button" class="motion-toggle" id="motionToggleDesktop" aria-pressed="false">Pause motion</button>
-        <button type="button" class="menu-btn" id="menuBtn" aria-label="Open menu" aria-expanded="false">☰</button>
-      </div>
+      <button class="menu-btn" id="menuBtn" aria-label="Open menu" aria-expanded="false">☰</button>
     </div>
     <nav class="mobile-nav" id="mobileNav" aria-label="Mobile navigation">
       <a href="#about">About</a>
@@ -425,7 +343,6 @@
       <a href="#projects">Projects</a>
       <a href="#goals">Goals</a>
       <a href="#contact">Contact</a>
-      <button type="button" class="motion-toggle" id="motionToggleMobile" aria-pressed="false">Pause motion</button>
     </nav>
   </header>
 
@@ -447,15 +364,13 @@
               <a class="btn" href="#contact">Contact</a>
             </div>
           </div>
-          <div class="orbit-ring" aria-label="Featured builds orbit">
-            <div class="orbit-center mono">salih<br>.infosec</div>
-            <div class="orbit-track">
-              <a class="orbit-node" style="--i:0;--n:5" href="https://salihinfosec.github.io/555-timer-explorable/" target="_blank" rel="noopener noreferrer">555 Timer</a>
-              <a class="orbit-node" style="--i:1;--n:5" href="https://salihinfosec.github.io/password-entropy-explorable/" target="_blank" rel="noopener noreferrer">Entropy</a>
-              <a class="orbit-node" style="--i:2;--n:5" href="https://salihinfosec.github.io/subnet-mask-explorable/" target="_blank" rel="noopener noreferrer">CIDR</a>
-              <a class="orbit-node" style="--i:3;--n:5" href="https://salihinfosec.github.io/hash-salt-lab/" target="_blank" rel="noopener noreferrer">Hash Lab</a>
-              <a class="orbit-node" style="--i:4;--n:5" href="https://salihinfosec.github.io/phishing-url-dissector/" target="_blank" rel="noopener noreferrer">URL Lab</a>
-            </div>
+          <div class="quick-links" aria-label="Direct explorables">
+            <div class="quick-links-title mono">Interactive Labs</div>
+            <a class="quick-link" href="https://salihinfosec.github.io/555-timer-explorable/" target="_blank" rel="noopener noreferrer">555 Timer <span>Open</span></a>
+            <a class="quick-link" href="https://salihinfosec.github.io/password-entropy-explorable/" target="_blank" rel="noopener noreferrer">Password Entropy <span>Open</span></a>
+            <a class="quick-link" href="https://salihinfosec.github.io/subnet-mask-explorable/" target="_blank" rel="noopener noreferrer">Subnet Mask <span>Open</span></a>
+            <a class="quick-link" href="https://salihinfosec.github.io/hash-salt-lab/" target="_blank" rel="noopener noreferrer">Hash & Salt Lab <span>Open</span></a>
+            <a class="quick-link" href="https://salihinfosec.github.io/phishing-url-dissector/" target="_blank" rel="noopener noreferrer">Phishing URL Lab <span>Open</span></a>
           </div>
         </div>
       </div>
@@ -468,15 +383,10 @@
         <span class="strip-pill"><b>03</b> 555 & RC Circuits</span>
         <span class="strip-pill"><b>04</b> Linux & Kali</span>
         <span class="strip-pill"><b>05</b> Tech Warden</span>
-        <span class="strip-pill"><b>01</b> Security Explorables</span>
-        <span class="strip-pill"><b>02</b> Cisco Verified</span>
-        <span class="strip-pill"><b>03</b> 555 & RC Circuits</span>
-        <span class="strip-pill"><b>04</b> Linux & Kali</span>
-        <span class="strip-pill"><b>05</b> Tech Warden</span>
       </div>
     </div>
 
-    <section id="about" class="block reveal">
+    <section id="about" class="block">
       <div class="wrap">
         <div class="section-label mono">Background</div>
         <h2 style="margin-bottom:20px">About</h2>
@@ -498,7 +408,7 @@
       </div>
     </section>
 
-    <section id="skills" class="block reveal">
+    <section id="skills" class="block">
       <div class="wrap">
         <div class="section-label mono">Capabilities</div>
         <h2 style="margin-bottom:20px">Skills & Interests</h2>
@@ -511,7 +421,7 @@
       </div>
     </section>
 
-    <section id="credentials" class="block reveal">
+    <section id="credentials" class="block">
       <div class="wrap">
         <div class="section-label mono">Credentials</div>
         <h2 style="margin-bottom:20px">Certifications & Badges</h2>
@@ -519,8 +429,8 @@
           <article class="card">
             <div class="meta mono">Cisco Networking Academy · Completed 04 Dec 2026</div>
             <h3>Introduction to Cybersecurity</h3>
-            <p>Certificate and verified badge awarded to Mohammed Salih through the Cisco Networking Academy program.</p>
-            <div class="cert-id mono">Cert ID: 484b2f55-760e-4548-b7af-bb2b4e487821</div>
+            <p>Certificate and verified badge awarded to Mohammed Salih through the Cisco Networking Academy program[cite: 3].</p>
+            <div class="cert-id mono">Cert ID: 484b2f55-760e-4548-b7af-bb2b4e487821[cite: 3]</div>
             <div class="stack mono"><span>Cisco</span><span>Certificate</span><span>Credly Badge</span></div>
             <div class="card-actions">
               <a class="btn sm fill" href="https://www.credly.com/badges/ff29e9b8-b206-4a3c-b140-1a206e15bec1/linked_in?t=tpj1z5" target="_blank" rel="noopener noreferrer">Verify Badge</a>
@@ -529,8 +439,8 @@
           <article class="card">
             <div class="meta mono">Cisco Networking Academy · Completed 04 Dec 2026</div>
             <h3>Ethical Hacker</h3>
-            <p>Certificate and verified badge awarded to Mohammed Salih through the Cisco Networking Academy program.</p>
-            <div class="cert-id mono">Cert ID: 31886b6d-b79e-445b-8b82-4856ab38a2f6</div>
+            <p>Certificate and verified badge awarded to Mohammed Salih through the Cisco Networking Academy program[cite: 4].</p>
+            <div class="cert-id mono">Cert ID: 31886b6d-b79e-445b-8b82-4856ab38a2f6[cite: 4]</div>
             <div class="stack mono"><span>Cisco</span><span>Certificate</span><span>Credly Badge</span></div>
             <div class="card-actions">
               <a class="btn sm fill" href="https://www.credly.com/badges/8d86f639-ec7e-4a3f-a43e-ed34abc28f3a/linked_in?t=tpj1np" target="_blank" rel="noopener noreferrer">Verify Badge</a>
@@ -540,7 +450,7 @@
       </div>
     </section>
 
-    <section id="projects" class="block reveal">
+    <section id="projects" class="block">
       <div class="wrap">
         <div class="section-head">
           <div>
@@ -619,7 +529,7 @@
       </div>
     </section>
 
-    <section id="goals" class="block reveal">
+    <section id="goals" class="block">
       <div class="wrap">
         <div class="section-label mono">Roadmap</div>
         <h2 style="margin-bottom:20px">Goals</h2>
@@ -631,7 +541,7 @@
       </div>
     </section>
 
-    <section id="contact" class="block reveal">
+    <section id="contact" class="block">
       <div class="wrap">
         <div class="section-label mono">Connect</div>
         <h2 style="margin-bottom:20px">Contact</h2>
@@ -670,18 +580,6 @@
       })
     );
 
-    let motionPaused = false;
-    const motionBtns = [document.getElementById("motionToggleDesktop"), document.getElementById("motionToggleMobile")];
-    function syncMotion() {
-      document.body.classList.toggle("motion-paused", motionPaused);
-      motionBtns.forEach((b) => {
-        if (!b) return;
-        b.setAttribute("aria-pressed", String(motionPaused));
-        b.textContent = motionPaused ? "Resume motion" : "Pause motion";
-      });
-    }
-    motionBtns.forEach((b) => b && b.addEventListener("click", () => { motionPaused = !motionPaused; syncMotion(); }));
-
     const filterBtns = document.querySelectorAll(".filter-btn");
     const cards = document.querySelectorAll("#projectsGrid .card");
     filterBtns.forEach((btn) => {
@@ -692,45 +590,6 @@
         cards.forEach((c) => c.classList.toggle("hidden", f !== "all" && c.dataset.category !== f));
       });
     });
-
-    const revealObserver = new IntersectionObserver(
-      (entries) => entries.forEach((e) => { if (e.isIntersecting) { e.target.classList.add("is-visible"); revealObserver.unobserve(e.target); } }),
-      { threshold: 0.06 }
-    );
-    document.querySelectorAll(".reveal").forEach((el) => revealObserver.observe(el));
-
-    const canvas = document.getElementById("dotsCanvas");
-    const ctx = canvas.getContext("2d");
-    let pts = [];
-    function resizeDots() {
-      canvas.width = window.innerWidth;
-      canvas.height = window.innerHeight;
-      const count = Math.min(70, Math.floor((canvas.width * canvas.height) / 22000));
-      pts = Array.from({ length: count }, () => ({
-        x: Math.random() * canvas.width,
-        y: Math.random() * canvas.height,
-        vx: (Math.random() - .5) * .35,
-        vy: (Math.random() - .5) * .35,
-        r: Math.random() * 1.4 + .6
-      }));
-    }
-    resizeDots();
-    window.addEventListener("resize", resizeDots, { passive: true });
-    function tickDots() {
-      ctx.clearRect(0, 0, canvas.width, canvas.height);
-      ctx.fillStyle = "rgba(56, 189, 248, 0.42)";
-      for (const p of pts) {
-        if (!motionPaused) {
-          p.x = (p.x + p.vx + canvas.width) % canvas.width;
-          p.y = (p.y + p.vy + canvas.height) % canvas.height;
-        }
-        ctx.beginPath();
-        ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
-        ctx.fill();
-      }
-      requestAnimationFrame(tickDots);
-    }
-    tickDots();
   </script>
 </body>
 </html>
