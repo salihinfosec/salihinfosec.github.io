@@ -2,12 +2,12 @@
 <html lang="en">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="google-site-verification" content="fsP3SC3f6B8BWvOUe2ZjZA0gVwCIttLxaYmWuMwj_xQ">
   <title>Salih Infosec (salih.infosec) | Aspiring Security Architect & Builder</title>
   <meta name="description" content="Salih Infosec (salih.infosec) — aspiring security architect with a hands-on background in RC planes, drones, electronics, Arduino, and Raspberry Pi. Creator of Tech Warden.">
   <meta name="author" content="Salih Infosec">
-  <meta name="theme-color" content="#070b14">
+  <meta name="theme-color" content="#09090b">
   <link rel="canonical" href="https://salihinfosec.github.io/">
   <meta property="og:type" content="website">
   <meta property="og:title" content="Salih Infosec (salih.infosec) | Cybersecurity & Hardware Portfolio">
@@ -30,84 +30,53 @@
   </script>
   <style>
     :root {
-      --bg: #070b14;
-      --surface: #0e1525;
-      --surface-2: #131c31;
-      --line: rgba(148, 163, 184, 0.14);
-      --line-accent: rgba(56, 189, 248, 0.45);
-      --text: #f8fafc;
-      --muted: #94a3b8;
-      --soft: #cbd5e1;
+      --bg: #09090b;
+      --surface: #111114;
+      --surface-2: #18181c;
+      --line: rgba(255, 255, 255, 0.08);
+      --line-strong: rgba(255, 255, 255, 0.16);
+      --text: #fafafa;
+      --muted: #a1a1aa;
+      --soft: #d4d4d8;
       --accent: #38bdf8;
-      --accent-2: #818cf8;
-      --accent-soft: rgba(56, 189, 248, 0.11);
-      --accent-hover: #7dd3fc;
-      --radius-lg: 18px;
+      --accent-soft: rgba(56, 189, 248, 0.1);
+      --accent-border: rgba(56, 189, 248, 0.3);
+      --radius-lg: 16px;
       --radius-md: 12px;
       --radius-sm: 8px;
-      --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+      --ease: cubic-bezier(0.16, 1, 0.3, 1);
     }
 
     * { box-sizing: border-box; margin: 0; padding: 0; }
-    html { scroll-behavior: smooth; }
+    html {
+      scroll-behavior: smooth;
+      -webkit-tap-highlight-color: transparent;
+    }
     body {
       background-color: var(--bg);
-      background-image:
-        radial-gradient(circle at 15% 5%, rgba(56, 189, 248, 0.14), transparent 44%),
-        radial-gradient(circle at 85% 12%, rgba(129, 140, 248, 0.1), transparent 46%);
+      background-image: linear-gradient(180deg, #0d1320 0%, var(--bg) 380px);
+      background-repeat: no-repeat;
       color: var(--text);
       font-family: system-ui, -apple-system, "Segoe UI", Roboto, Inter, sans-serif;
-      line-height: 1.72;
+      line-height: 1.65;
       -webkit-font-smoothing: antialiased;
       overflow-x: hidden;
     }
 
-    /* Subtle animated ambient glow */
-    body::before {
-      content: "";
-      position: fixed;
-      top: -180px;
-      left: 50%;
-      width: min(920px, 120vw);
-      height: 360px;
-      transform: translateX(-50%);
-      background: radial-gradient(ellipse at center, rgba(56, 189, 248, 0.11), rgba(129, 140, 248, 0.05) 45%, transparent 72%);
-      filter: blur(36px);
-      pointer-events: none;
-      z-index: 0;
-      animation: ambientDrift 10s ease-in-out infinite alternate;
-    }
-
-    @keyframes ambientDrift {
-      0% { transform: translateX(-54%) translateY(0px); }
-      100% { transform: translateX(-46%) translateY(18px); }
-    }
-
-    @keyframes pulseDot {
-      0%, 100% { box-shadow: 0 0 0 0 rgba(56, 189, 248, 0.55); }
-      50% { box-shadow: 0 0 0 6px rgba(56, 189, 248, 0); }
-    }
-
-    @keyframes heroEnter {
-      from { opacity: 0; transform: translateY(18px); }
-      to { opacity: 1; transform: translateY(0); }
-    }
-
-    a { color: var(--accent); text-decoration: none; transition: color .2s ease, border-color .2s var(--ease-out), background .2s var(--ease-out), transform .22s var(--ease-out), box-shadow .22s var(--ease-out); }
-    a:hover { color: var(--accent-hover); }
+    a { color: var(--accent); text-decoration: none; }
     .mono { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
-    .wrap { max-width: 980px; margin: 0 auto; padding: 0 24px; position: relative; z-index: 1; }
+    .wrap { width: 100%; max-width: 960px; margin: 0 auto; padding: 0 20px; }
 
-    /* Scroll progress bar */
+    /* Scroll progress line */
     .scroll-progress {
       position: fixed;
       top: 0;
       left: 0;
       width: 100%;
-      height: 2.5px;
+      height: 2px;
       transform-origin: left;
       transform: scaleX(0);
-      background: linear-gradient(90deg, var(--accent), var(--accent-2));
+      background: var(--accent);
       z-index: 60;
       pointer-events: none;
     }
@@ -116,22 +85,22 @@
     nav {
       position: sticky;
       top: 0;
-      background: rgba(7, 11, 20, 0.78);
-      backdrop-filter: blur(16px);
-      -webkit-backdrop-filter: blur(16px);
+      background: rgba(9, 9, 11, 0.88);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
       border-bottom: 1px solid var(--line);
-      z-index: 30;
+      z-index: 40;
     }
     nav .wrap {
       display: flex;
       justify-content: space-between;
       align-items: center;
-      height: 66px;
+      height: 60px;
     }
     nav .logo {
       color: var(--text);
       font-weight: 700;
-      font-size: .98rem;
+      font-size: .95rem;
       letter-spacing: -.01em;
     }
     nav .logo span { color: var(--accent); }
@@ -142,47 +111,29 @@
       font-size: .88rem;
       font-weight: 500;
     }
-    nav ul a { color: var(--muted); position: relative; padding: 4px 0; }
-    nav ul a::after {
-      content: "";
-      position: absolute;
-      left: 0;
-      bottom: -2px;
-      width: 100%;
-      height: 1.5px;
-      background: var(--accent);
-      transform: scaleX(0);
-      transform-origin: right;
-      transition: transform .25s var(--ease-out);
+    nav ul a {
+      color: var(--muted);
+      transition: color .2s ease;
     }
     nav ul a:hover, nav ul a.active { color: var(--text); }
-    nav ul a:hover::after, nav ul a.active::after {
-      transform: scaleX(1);
-      transform-origin: left;
-    }
+
     .menu-btn {
       display: none;
+      align-items: center;
+      justify-content: center;
+      width: 40px;
+      height: 40px;
       background: var(--surface);
-      border: 1px solid var(--line);
+      border: 1px solid var(--line-strong);
       color: var(--text);
-      padding: 6px 10px;
       border-radius: var(--radius-sm);
       cursor: pointer;
-      font-size: 1rem;
+      font-size: 1.1rem;
     }
 
     /* Hero */
     header.hero {
-      padding: 104px 0 80px;
-      position: relative;
-    }
-    .hero-card {
-      background: linear-gradient(180deg, rgba(14, 21, 37, 0.88), rgba(14, 21, 37, 0.52));
-      border: 1px solid var(--line);
-      border-radius: var(--radius-lg);
-      padding: clamp(28px, 6vw, 54px);
-      box-shadow: 0 24px 70px rgba(0, 0, 0, 0.38);
-      animation: heroEnter .7s var(--ease-out) both;
+      padding: 88px 0 64px;
     }
     .badge {
       display: inline-flex;
@@ -190,12 +141,12 @@
       gap: 8px;
       background: var(--accent-soft);
       color: var(--accent);
-      border: 1px solid rgba(56, 189, 248, 0.28);
-      padding: 5px 13px;
+      border: 1px solid var(--accent-border);
+      padding: 5px 12px;
       border-radius: 999px;
-      font-size: .78rem;
+      font-size: .75rem;
       font-weight: 600;
-      letter-spacing: .03em;
+      letter-spacing: .02em;
       margin-bottom: 20px;
     }
     .badge::before {
@@ -204,88 +155,74 @@
       height: 6px;
       border-radius: 50%;
       background: var(--accent);
-      animation: pulseDot 2.2s infinite;
     }
     h1 {
-      font-size: clamp(2.5rem, 6.2vw, 4.1rem);
+      font-size: clamp(2.4rem, 9vw, 4.2rem);
       font-weight: 800;
-      letter-spacing: -.035em;
-      line-height: 1.06;
-      margin-bottom: 20px;
+      letter-spacing: -.04em;
+      line-height: 1.05;
+      margin-bottom: 18px;
     }
-    h1 span {
-      background: linear-gradient(120deg, var(--accent), var(--accent-2));
-      -webkit-background-clip: text;
-      background-clip: text;
-      color: transparent;
-    }
+    h1 span { color: var(--accent); }
     .tag {
       color: var(--muted);
-      font-size: 1.12rem;
-      max-width: 640px;
-      margin-bottom: 32px;
+      font-size: clamp(1rem, 2.5vw, 1.14rem);
+      max-width: 600px;
+      margin-bottom: 28px;
     }
-    .btns { display: flex; gap: 12px; flex-wrap: wrap; }
+    .btns {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
     .btn {
       display: inline-flex;
       align-items: center;
-      gap: 7px;
-      padding: 11px 20px;
+      justify-content: center;
+      gap: 6px;
+      min-height: 44px;
+      padding: 10px 18px;
       border-radius: 10px;
-      border: 1px solid var(--line);
-      background: var(--surface-2);
+      border: 1px solid var(--line-strong);
+      background: var(--surface);
       color: var(--text);
       font-weight: 600;
       font-size: .9rem;
       cursor: pointer;
-      transition: transform .22s var(--ease-out), border-color .2s ease, background .2s ease, box-shadow .22s ease;
+      transition: background .18s ease, border-color .18s ease, transform .15s var(--ease);
     }
-    .btn:hover {
-      background: #192540;
-      border-color: var(--line-accent);
-      color: var(--text);
-      transform: translateY(-2px);
-      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.25);
-    }
-    .btn:active { transform: translateY(0) scale(0.98); }
+    .btn:active { transform: scale(0.97); }
     .btn.fill {
-      background: linear-gradient(135deg, var(--accent), #22d3ee);
-      border-color: transparent;
-      color: #04101d;
-    }
-    .btn.fill:hover {
-      filter: brightness(1.07);
-      color: #04101d;
-      box-shadow: 0 10px 24px rgba(56, 189, 248, 0.25);
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #06131f;
     }
     .btn.sm {
+      min-height: 38px;
       padding: 7px 14px;
-      font-size: .8rem;
+      font-size: .82rem;
       border-radius: var(--radius-sm);
     }
-
-    /* Sections & Scroll Reveal */
-    section { padding: 72px 0; }
-    .reveal {
-      opacity: 0;
-      transform: translateY(20px);
-      transition: opacity .65s var(--ease-out), transform .65s var(--ease-out);
-    }
-    .reveal.is-visible {
-      opacity: 1;
-      transform: translateY(0);
+    @media (hover: hover) {
+      .btn:hover { background: var(--surface-2); border-color: var(--accent-border); transform: translateY(-1px); }
+      .btn.fill:hover { background: #7dd3fc; border-color: #7dd3fc; }
     }
 
+    /* Sections */
+    section {
+      padding: 60px 0;
+      border-top: 1px solid var(--line);
+    }
     .section-head {
       display: flex;
       justify-content: space-between;
       align-items: flex-end;
       gap: 16px;
       flex-wrap: wrap;
-      margin-bottom: 28px;
+      margin-bottom: 24px;
     }
     .section-label {
-      font-size: .75rem;
+      font-size: .72rem;
       text-transform: uppercase;
       letter-spacing: .12em;
       color: var(--accent);
@@ -293,28 +230,35 @@
       margin-bottom: 6px;
     }
     h2 {
-      font-size: clamp(1.55rem, 3vw, 1.9rem);
+      font-size: clamp(1.5rem, 4vw, 1.85rem);
       font-weight: 750;
       letter-spacing: -.025em;
     }
     p { color: var(--soft); }
 
+    /* Lightweight reveal */
+    .reveal {
+      opacity: 0;
+      transform: translateY(14px);
+      transition: opacity .45s var(--ease), transform .45s var(--ease);
+      will-change: opacity, transform;
+    }
+    .reveal.is-visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
     /* About Bento */
     .about-bento {
       display: grid;
-      grid-template-columns: 1.45fr 1fr;
-      gap: 20px;
+      grid-template-columns: 1.4fr 1fr;
+      gap: 16px;
     }
     .bento-box {
       background: var(--surface);
       border: 1px solid var(--line);
       border-radius: var(--radius-lg);
-      padding: 28px;
-      transition: border-color .25s ease, transform .25s var(--ease-out);
-    }
-    .bento-box:hover {
-      border-color: rgba(148, 163, 184, 0.28);
-      transform: translateY(-2px);
+      padding: 24px;
     }
     .spec-list { list-style: none; display: grid; gap: 14px; }
     .spec-list li {
@@ -327,105 +271,82 @@
       font-size: .9rem;
     }
     .spec-list li:last-child { padding-bottom: 0; border-bottom: 0; }
-    .spec-k { color: var(--muted); font-size: .8rem; }
+    .spec-k { color: var(--muted); font-size: .78rem; }
     .spec-v { color: var(--text); font-weight: 600; text-align: right; }
 
-    /* Skills Pills */
-    .skills-panel {
-      background: var(--surface);
-      border: 1px solid var(--line);
-      border-radius: var(--radius-lg);
-      padding: 28px;
-    }
-    .pills { display: flex; flex-wrap: wrap; gap: 10px; }
+    /* Skills */
+    .pills { display: flex; flex-wrap: wrap; gap: 8px; }
     .pill {
-      background: var(--surface-2);
+      background: var(--surface);
       border: 1px solid var(--line);
       padding: 7px 14px;
       border-radius: 999px;
       font-size: .85rem;
-      color: #e2e8f0;
+      color: var(--soft);
       font-weight: 500;
-      transition: transform .2s var(--ease-out), border-color .2s ease, color .2s ease, background .2s ease;
-    }
-    .pill:hover {
-      border-color: var(--line-accent);
-      color: var(--accent-hover);
-      background: var(--accent-soft);
-      transform: translateY(-2px);
     }
 
-    /* Filter Bar */
-    .filters { display: flex; gap: 8px; flex-wrap: wrap; }
+    /* Filters */
+    .filters {
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+      scrollbar-width: none;
+      padding-bottom: 2px;
+      max-width: 100%;
+    }
+    .filters::-webkit-scrollbar { display: none; }
     .filter-btn {
+      flex-shrink: 0;
       background: var(--surface);
       border: 1px solid var(--line);
       color: var(--muted);
-      padding: 7px 14px;
+      min-height: 36px;
+      padding: 6px 14px;
       border-radius: 999px;
       font-size: .8rem;
       font-weight: 600;
       cursor: pointer;
-      transition: all .2s var(--ease-out);
+      transition: color .18s ease, background .18s ease, border-color .18s ease;
     }
-    .filter-btn:hover { color: var(--text); border-color: var(--line-accent); transform: translateY(-1px); }
     .filter-btn.active {
       background: var(--accent-soft);
       color: var(--accent);
-      border-color: var(--line-accent);
+      border-color: var(--accent-border);
     }
 
     /* Cards & Grid */
     .grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-      gap: 18px;
+      grid-template-columns: repeat(auto-fit, minmax(270px, 1fr));
+      gap: 14px;
     }
     .card {
       background: var(--surface);
       border: 1px solid var(--line);
       border-radius: var(--radius-md);
-      padding: 24px;
+      padding: 22px;
       display: flex;
       flex-direction: column;
       gap: 10px;
-      position: relative;
-      transition: border-color .25s ease, transform .28s var(--ease-out), background .25s ease, box-shadow .28s var(--ease-out), opacity .25s ease;
-    }
-    .card::before {
-      content: "";
-      position: absolute;
-      inset: 0;
-      border-radius: inherit;
-      pointer-events: none;
-      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.04);
-    }
-    .card:hover {
-      border-color: var(--line-accent);
-      background: var(--surface-2);
-      transform: translateY(-4px);
-      box-shadow: 0 16px 36px rgba(0, 0, 0, 0.32);
+      transition: border-color .2s ease, transform .2s var(--ease);
     }
     .card.hidden { display: none; }
-    .card h3 { font-size: 1.06rem; color: var(--text); letter-spacing: -.01em; }
+    .card h3 { font-size: 1.05rem; color: var(--text); letter-spacing: -.01em; }
     .card p { color: var(--muted); font-size: .92rem; flex: 1; }
     .meta {
-      font-size: .73rem;
+      font-size: .72rem;
       color: var(--accent);
       font-weight: 700;
       text-transform: uppercase;
       letter-spacing: .06em;
     }
-    .stack {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 6px;
-      margin-top: 2px;
-    }
+    .stack { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 2px; }
     .stack span {
-      font-size: .73rem;
+      font-size: .72rem;
       color: var(--soft);
-      background: rgba(7, 11, 20, 0.65);
+      background: var(--surface-2);
       border: 1px solid var(--line);
       padding: 2px 8px;
       border-radius: 6px;
@@ -434,95 +355,104 @@
       display: flex;
       gap: 8px;
       flex-wrap: wrap;
-      padding-top: 14px;
+      padding-top: 12px;
       margin-top: 4px;
       border-top: 1px solid var(--line);
     }
+    @media (hover: hover) {
+      .card:hover { border-color: var(--accent-border); transform: translateY(-2px); }
+    }
 
-    /* Goals Cards */
+    /* Goals */
     .goals-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
-      gap: 18px;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 14px;
     }
     .goal-card {
       background: var(--surface);
       border: 1px solid var(--line);
       border-radius: var(--radius-md);
-      padding: 22px;
-      transition: border-color .25s ease, transform .25s var(--ease-out);
-    }
-    .goal-card:hover {
-      border-color: var(--line-accent);
-      transform: translateY(-3px);
+      padding: 20px;
     }
     .goal-num {
-      font-size: .78rem;
+      font-size: .76rem;
       font-weight: 700;
       color: var(--accent);
-      margin-bottom: 8px;
-      display: block;
-    }
-    .goal-card strong {
-      display: block;
-      color: var(--text);
-      font-size: 1rem;
       margin-bottom: 6px;
+      display: block;
     }
+    .goal-card strong { display: block; color: var(--text); font-size: .98rem; margin-bottom: 4px; }
     .goal-card span.desc { color: var(--muted); font-size: .9rem; }
 
-    /* Contact Box */
+    /* Contact */
     .contact-box {
-      background: linear-gradient(135deg, rgba(14, 21, 37, 0.95), rgba(19, 28, 49, 0.75));
+      background: var(--surface);
       border: 1px solid var(--line);
       border-radius: var(--radius-lg);
-      padding: clamp(24px, 5vw, 38px);
+      padding: 28px;
       display: flex;
       justify-content: space-between;
       align-items: center;
-      gap: 24px;
+      gap: 20px;
       flex-wrap: wrap;
-      transition: border-color .25s ease;
     }
-    .contact-box:hover { border-color: rgba(148, 163, 184, 0.28); }
 
-    /* Footer */
     footer {
-      padding: 36px 0;
+      padding: 32px 0;
       border-top: 1px solid var(--line);
       color: var(--muted);
-      font-size: .85rem;
+      font-size: .82rem;
       text-align: center;
     }
 
-    @media (max-width: 780px) {
+    /* Mobile tuning */
+    @media (max-width: 768px) {
       .about-bento { grid-template-columns: 1fr; }
     }
     @media (max-width: 640px) {
       nav ul {
-        display: none;
+        display: flex;
         position: absolute;
-        top: 66px;
+        top: 60px;
         left: 0;
         right: 0;
         flex-direction: column;
         gap: 0;
-        background: rgba(7, 11, 20, 0.96);
+        background: #0d0d10;
         border-bottom: 1px solid var(--line);
-        padding: 8px 24px 16px;
+        padding: 8px 20px 16px;
+        opacity: 0;
+        transform: translateY(-8px);
+        pointer-events: none;
+        transition: opacity .22s var(--ease), transform .22s var(--ease);
       }
-      nav ul.open { display: flex; }
-      nav ul li { padding: 10px 0; border-bottom: 1px solid var(--line); }
-      nav ul li:last-child { border-bottom: 0; }
+      nav ul.open {
+        opacity: 1;
+        transform: translateY(0);
+        pointer-events: auto;
+      }
+      nav ul li a {
+        display: block;
+        padding: 12px 0;
+        border-bottom: 1px solid var(--line);
+        font-size: .96rem;
+      }
+      nav ul li:last-child a { border-bottom: 0; }
       .menu-btn { display: inline-flex; }
-      header.hero { padding: 72px 0 56px; }
+
+      header.hero { padding: 56px 0 48px; }
+      section { padding: 48px 0; }
+      .bento-box, .contact-box { padding: 20px; }
+      .hero .btns .btn,
+      .contact-box .btns .btn { flex: 1 1 calc(50% - 6px); }
+      .card-actions .btn { flex: 1 1 auto; }
     }
 
     @media (prefers-reduced-motion: reduce) {
       html { scroll-behavior: auto; }
-      body::before, .badge::before, .hero-card { animation: none; }
       .reveal { opacity: 1; transform: none; transition: none; }
-      .card, .btn, .pill, .goal-card, .bento-box, nav ul a::after { transition: none; }
+      nav ul, .card, .btn, .filter-btn { transition: none; }
     }
   </style>
 </head>
@@ -547,16 +477,14 @@
 
   <header class="hero" id="top">
     <div class="wrap">
-      <div class="hero-card">
-        <span class="badge mono">Aspiring Security Architect</span>
-        <h1>Salih <span>Infosec</span></h1>
-        <p class="tag">Building a foundation in cybersecurity and system architecture—backed by hands-on experience crafting RC planes, drones, circuits, and embedded hardware projects.</p>
-        <div class="btns">
-          <a class="btn fill" href="#projects">Explore Projects</a>
-          <a class="btn" href="https://github.com/salihinfosec" target="_blank" rel="me noopener noreferrer">GitHub</a>
-          <a class="btn" href="https://www.youtube.com/@Techwardenofficial" target="_blank" rel="noopener noreferrer">Tech Warden YouTube</a>
-          <a class="btn" href="#contact">Contact</a>
-        </div>
+      <span class="badge mono">Aspiring Security Architect</span>
+      <h1>Salih <span>Infosec</span></h1>
+      <p class="tag">Building a foundation in cybersecurity and system architecture—backed by hands-on experience crafting RC planes, drones, circuits, and embedded hardware projects.</p>
+      <div class="btns">
+        <a class="btn fill" href="#projects">Explore Projects</a>
+        <a class="btn" href="https://github.com/salihinfosec" target="_blank" rel="me noopener noreferrer">GitHub</a>
+        <a class="btn" href="https://www.youtube.com/@Techwardenofficial" target="_blank" rel="noopener noreferrer">Tech Warden</a>
+        <a class="btn" href="#contact">Contact</a>
       </div>
     </div>
   </header>
@@ -564,11 +492,11 @@
   <section id="about" class="reveal">
     <div class="wrap">
       <div class="section-label mono">Background</div>
-      <h2 style="margin-bottom:24px">About</h2>
+      <h2 style="margin-bottom:20px">About</h2>
       <div class="about-bento">
         <div class="bento-box">
           <p>I'm Salih—a hands-on builder working toward becoming a <strong>security architect</strong>. I started out constructing RC planes and drones from scratch, repairing circuits, and prototyping with Arduino and Raspberry Pi. Taking hardware apart and understanding how physical and digital systems behave in the real world shaped how I think about architecture, failure modes, and security.</p>
-          <p style="margin-top:16px">While my early curiosity explored aviation, drones, and electronics engineering, I'm now channeling that systems mindset into cybersecurity and ethical hacking. You can find my work as <strong>Salih Infosec</strong> (<strong>salih.infosec</strong>) on Instagram, my repositories on <strong>GitHub</strong>, and my builds on <strong>Tech Warden</strong>.</p>
+          <p style="margin-top:14px">While my early curiosity explored aviation, drones, and electronics engineering, I'm now channeling that systems mindset into cybersecurity and ethical hacking. You can find my work as <strong>Salih Infosec</strong> (<strong>salih.infosec</strong>) on Instagram, my repositories on <strong>GitHub</strong>, and my builds on <strong>Tech Warden</strong>.</p>
         </div>
         <div class="bento-box">
           <div class="section-label mono" style="margin-bottom:14px">Snapshot</div>
@@ -586,21 +514,19 @@
   <section id="skills" class="reveal">
     <div class="wrap">
       <div class="section-label mono">Capabilities</div>
-      <h2 style="margin-bottom:24px">Skills & Interests</h2>
-      <div class="skills-panel">
-        <div class="pills">
-          <span class="pill">Cybersecurity</span>
-          <span class="pill">Ethical Hacking</span>
-          <span class="pill">Security Architecture</span>
-          <span class="pill">Linux</span>
-          <span class="pill">Kali Linux</span>
-          <span class="pill">Raspberry Pi</span>
-          <span class="pill">Arduino</span>
-          <span class="pill">ESP32 / ESP8266</span>
-          <span class="pill">Drones & RC Planes</span>
-          <span class="pill">Electronics Hardware</span>
-          <span class="pill">Circuit Repair</span>
-        </div>
+      <h2 style="margin-bottom:20px">Skills & Interests</h2>
+      <div class="pills">
+        <span class="pill">Cybersecurity</span>
+        <span class="pill">Ethical Hacking</span>
+        <span class="pill">Security Architecture</span>
+        <span class="pill">Linux</span>
+        <span class="pill">Kali Linux</span>
+        <span class="pill">Raspberry Pi</span>
+        <span class="pill">Arduino</span>
+        <span class="pill">ESP32 / ESP8266</span>
+        <span class="pill">Drones & RC Planes</span>
+        <span class="pill">Electronics Hardware</span>
+        <span class="pill">Circuit Repair</span>
       </div>
     </div>
   </section>
@@ -608,7 +534,7 @@
   <section id="badges" class="reveal">
     <div class="wrap">
       <div class="section-label mono">Credentials</div>
-      <h2 style="margin-bottom:24px">Verified Badges</h2>
+      <h2 style="margin-bottom:20px">Verified Badges</h2>
       <div class="grid">
         <article class="card">
           <div class="meta mono">Cisco · Credly</div>
@@ -650,14 +576,13 @@
         </div>
         <div class="filters" role="group" aria-label="Filter projects by category">
           <button class="filter-btn active" data-filter="all">All</button>
-          <button class="filter-btn" data-filter="security">Security & Networking</button>
+          <button class="filter-btn" data-filter="security">Security</button>
           <button class="filter-btn" data-filter="electronics">Electronics</button>
           <button class="filter-btn" data-filter="media">Channel</button>
         </div>
       </div>
 
       <div class="grid" id="projectsGrid">
-        <!-- 1. 555 Timer Explorable -->
         <article class="card" data-category="electronics">
           <div class="meta mono">Electronics · HTML</div>
           <h3>555-timer-explorable</h3>
@@ -673,7 +598,6 @@
           </div>
         </article>
 
-        <!-- 2. Password Entropy Explorable -->
         <article class="card" data-category="security">
           <div class="meta mono">Security · HTML</div>
           <h3>password-entropy-explorable</h3>
@@ -689,7 +613,6 @@
           </div>
         </article>
 
-        <!-- 3. Subnet Mask Explorable -->
         <article class="card" data-category="security">
           <div class="meta mono">Networking · HTML</div>
           <h3>subnet-mask-explorable</h3>
@@ -705,7 +628,6 @@
           </div>
         </article>
 
-        <!-- 4. Hash Salt Lab -->
         <article class="card" data-category="security">
           <div class="meta mono">Cryptography · HTML</div>
           <h3>hash-salt-lab</h3>
@@ -721,7 +643,6 @@
           </div>
         </article>
 
-        <!-- 5. Phishing URL Dissector -->
         <article class="card" data-category="security">
           <div class="meta mono">Web Security · HTML</div>
           <h3>phishing-url-dissector</h3>
@@ -737,7 +658,6 @@
           </div>
         </article>
 
-        <!-- 6. Tech Warden -->
         <article class="card" data-category="media">
           <div class="meta mono">Media</div>
           <h3>Tech Warden</h3>
@@ -759,7 +679,7 @@
   <section id="goals" class="reveal">
     <div class="wrap">
       <div class="section-label mono">Roadmap</div>
-      <h2 style="margin-bottom:24px">Goals</h2>
+      <h2 style="margin-bottom:20px">Goals</h2>
       <div class="goals-grid">
         <div class="goal-card">
           <span class="goal-num mono">01</span>
@@ -786,8 +706,8 @@
       <h2 style="margin-bottom:20px">Contact</h2>
       <div class="contact-box">
         <div>
-          <h3 style="font-size:1.15rem;margin-bottom:6px">Let's build or talk security</h3>
-          <p style="color:var(--muted);font-size:.94rem">Interested in collaborating, discussing cybersecurity, or talking hardware builds? Reach out below:</p>
+          <h3 style="font-size:1.12rem;margin-bottom:4px">Let's build or talk security</h3>
+          <p style="color:var(--muted);font-size:.92rem">Interested in collaborating, discussing cybersecurity, or talking hardware builds? Reach out below:</p>
         </div>
         <div class="btns">
           <a class="btn" href="https://instagram.com/salih.infosec" target="_blank" rel="me noopener noreferrer">Instagram</a>
@@ -808,15 +728,17 @@
     menuBtn.addEventListener("click", () => {
       const open = navMenu.classList.toggle("open");
       menuBtn.setAttribute("aria-expanded", String(open));
+      menuBtn.textContent = open ? "✕" : "☰";
     });
     navMenu.querySelectorAll("a").forEach((a) =>
       a.addEventListener("click", () => {
         navMenu.classList.remove("open");
         menuBtn.setAttribute("aria-expanded", "false");
+        menuBtn.textContent = "☰";
       })
     );
 
-    // Project filter + subtle card pop animation
+    // Instant, crisp filter switch
     const filterButtons = document.querySelectorAll(".filter-btn");
     const projectCards = document.querySelectorAll("#projectsGrid .card");
     filterButtons.forEach((btn) => {
@@ -824,56 +746,48 @@
         filterButtons.forEach((b) => b.classList.remove("active"));
         btn.classList.add("active");
         const filter = btn.dataset.filter;
-        projectCards.forEach((card, i) => {
-          const match = filter === "all" || card.dataset.category === filter;
-          card.classList.toggle("hidden", !match);
-          if (match) {
-            card.style.opacity = "0";
-            card.style.transform = "translateY(10px)";
-            setTimeout(() => {
-              card.style.opacity = "1";
-              card.style.transform = "";
-            }, i * 35);
-          }
+        projectCards.forEach((card) => {
+          card.classList.toggle("hidden", filter !== "all" && card.dataset.category !== filter);
         });
       });
     });
 
-    // Scroll reveal with staggered children
+    // Smooth, lightweight scroll reveal
     const revealObserver = new IntersectionObserver(
       (entries) => {
         entries.forEach((entry) => {
           if (entry.isIntersecting) {
             entry.target.classList.add("is-visible");
-            const staggered = entry.target.querySelectorAll(".card, .goal-card, .pill, .bento-box");
-            staggered.forEach((el, idx) => {
-              el.style.transitionDelay = `${Math.min(idx * 45, 270)}ms`;
-            });
             revealObserver.unobserve(entry.target);
           }
         });
       },
-      { threshold: 0.08, rootMargin: "0px 0px -24px 0px" }
+      { threshold: 0.06 }
     );
     document.querySelectorAll(".reveal").forEach((sec) => revealObserver.observe(sec));
 
-    // Top scroll progress bar + active nav link
+    // Scroll progress bar + active nav link
     const progressBar = document.getElementById("scrollProgress");
     const sections = document.querySelectorAll("section[id]");
     const navLinks = document.querySelectorAll("nav ul a");
+    let ticking = false;
 
     window.addEventListener("scroll", () => {
-      const docHeight = document.documentElement.scrollHeight - window.innerHeight;
-      const pct = docHeight > 0 ? Math.min(Math.max(window.scrollY / docHeight, 0), 1) : 0;
-      progressBar.style.transform = `scaleX(${pct})`;
+      if (ticking) return;
+      ticking = true;
+      requestAnimationFrame(() => {
+        const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+        const pct = docHeight > 0 ? Math.min(Math.max(window.scrollY / docHeight, 0), 1) : 0;
+        progressBar.style.transform = `scaleX(${pct})`;
 
-      let currentId = "";
-      sections.forEach((sec) => {
-        const top = sec.offsetTop - 120;
-        if (window.scrollY >= top) currentId = sec.id;
-      });
-      navLinks.forEach((link) => {
-        link.classList.toggle("active", link.getAttribute("href") === `#${currentId}`);
+        let currentId = "";
+        sections.forEach((sec) => {
+          if (window.scrollY >= sec.offsetTop - 120) currentId = sec.id;
+        });
+        navLinks.forEach((link) => {
+          link.classList.toggle("active", link.getAttribute("href") === `#${currentId}`);
+        });
+        ticking = false;
       });
     }, { passive: true });
   </script>
