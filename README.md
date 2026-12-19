@@ -1,8 +1,7 @@
 # Salih Infosec — Portfolio
 
 ## Live Site
-salihinfosec.tech
-
+(salihinfosec.tech/)
 ## About
 Aspiring cybersecurity professional and electronics enthusiast focused on taking hardware apart, repairing circuits, writing code, and building practical projects—working toward becoming a security architect while building an independent technical identity.
 
